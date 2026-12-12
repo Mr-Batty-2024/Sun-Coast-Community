@@ -31,21 +31,49 @@
 
   <main>
     <section id="lfg" class="module-section">
-      <h2>Squad-Finder &amp; LFG Hub</h2>
-      <div class="lfg-grid">
-        <article class="glass-card">
-          <span class="tag tag-heist">Heists &amp; Masterminds</span>
-          <h3>Pacific &amp; Vice Vault Crew</h3>
-          <p>Platform: PS5 | Mic: Required</p>
-          <span class="slot-status">Open Slot (2/4)</span>
-        </article>
-        <article class="glass-card">
-          <span class="tag tag-cars">Car Culture &amp; Meets</span>
-          <h3>Ocean Drive Midnight Cruise</h3>
-          <p>Platform: PS5 | Mic: Optional</p>
-          <span class="slot-status">Open Slot (6/16)</span>
-        </article>
+      <div class="section-header">
+        <h2>Squad-Finder &amp; LFG Hub</h2>
+        <button id="toggle-form-btn" class="cta-btn small-btn">+ Post a Squad</button>
       </div>
+
+      <!-- New Squad Form (Hidden by default) -->
+      <form id="lfg-form" class="glass-card lfg-form hidden">
+        <div class="form-grid">
+          <input type="text" id="squad-title" placeholder="Crew / Session Title (e.g. Cayo & Vice Heist)" required>
+          <select id="squad-mode">
+            <option value="Heists & Masterminds">Heists &amp; Masterminds</option>
+            <option value="Grinding & Business">Grinding &amp; Business</option>
+            <option value="Car Culture & Meets">Car Culture &amp; Meets</option>
+            <option value="Serious Roleplay (RP)">Serious Roleplay (RP)</option>
+            <option value="Competitive PvP">Competitive PvP</option>
+          </select>
+          <select id="squad-platform">
+            <option value="PS5">PS5</option>
+            <option value="Xbox Series X|S">Xbox Series X|S</option>
+            <option value="PC">PC</option>
+          </select>
+          <select id="squad-mic">
+            <option value="Required">Mic: Required</option>
+            <option value="Optional">Mic: Optional</option>
+            <option value="Listen-Only">Mic: Listen-Only</option>
+          </select>
+          <input type="text" id="squad-slots" placeholder="Slots (e.g. 2/4)" value="1/4" required>
+        </div>
+        <button type="submit" class="cta-btn">Publish Listing</button>
+      </form>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="ALL">All Squads</button>
+        <button class="filter-btn" data-filter="PS5">PS5</button>
+        <button class="filter-btn" data-filter="Xbox Series X|S">Xbox</button>
+        <button class="filter-btn" data-filter="PC">PC</button>
+        <button class="filter-btn" data-filter="Heists & Masterminds">Heists</button>
+        <button class="filter-btn" data-filter="Car Culture & Meets">Car Meets</button>
+      </div>
+
+      <!-- Dynamic Squad Grid -->
+      <div id="lfg-grid" class="lfg-grid"></div>
     </section>
 
     <section id="batty-bites" class="module-section">
