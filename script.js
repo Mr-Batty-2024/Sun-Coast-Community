@@ -134,3 +134,112 @@ filterBtns.forEach((btn) => {
 });
 
 renderSquads();
+
+// --- Phase 4 Preview: Leonida Spawn & Event Intel ---
+const DEFAULT_PINS = [
+  {
+    title: "Chrome Grotti Carbonizzare Spawn",
+    category: "Rare Exotics",
+    district: "Starfish Island Causeway",
+    time: "23:00 - 03:00",
+    votes: 18
+  },
+  {
+    title: "Swamp Airboat & Hovercraft Drop",
+    category: "Aircraft & Helipads",
+    district: "Grassrivers North Pier",
+    time: "24/7",
+    votes: 12
+  },
+  {
+    title: "Vice Port Midnight Arms Cache",
+    category: "Weapon & Cargo Caches",
+    district: "Viceport Docks Gate 4",
+    time: "01:00 - 04:00",
+    votes: 24
+  }
+];
+
+let pins = JSON.parse(localStorage.getItem("suncoast_pins")) || DEFAULT_PINS;
+let activePinFilter = "ALL";
+
+const pinGrid = document.getElementById("pin-grid");
+const pinForm = document.getElementById("pin-form");
+const togglePinBtn = document.getElementById("toggle-pin-btn");
+const pinFilterBtns = document.querySelectorAll(".pin-filter-btn");
+
+function renderPins() {
+  const filtered = pins.filter((pin) => {
+    if (activePinFilter === "ALL") return true;
+    return pin.category === activePinFilter;
+  });
+
+  if (filtered.length === 0) {
+    pinGrid.innerHTML = `<p style="color: var(--text-muted);">No intel pins logged in this category yet. Click "+ Drop Spawn Pin" to add one!</p>`;
+    return;
+  }
+
+  pinGrid.innerHTML = filtered
+    .map((pin, index) => {
+      const tagClass = pin.category.includes("Exotics")
+        ? "tag-heist"
+        : pin.category.includes("Caches")
+        ? "tag-amber"
+        : "tag-cars";
+      return `
+        <article class="glass-card">
+          <span class="tag ${tagClass}">${pin.category}</span>
+          <h3>${pin.title}</h3>
+          <p>Sector: ${pin.district} | Window: ${pin.time}</p>
+          <div class="card-footer">
+            <span class="slot-status">Verified Intel</span>
+            <button class="upvote-btn" data-index="${index}">▲ Verify (${pin.votes})</button>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  document.querySelectorAll(".upvote-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.index);
+      pins[idx].votes += 1;
+      localStorage.setItem("suncoast_pins", JSON.stringify(pins));
+      renderPins();
+    });
+  });
+}
+
+togglePinBtn.addEventListener("click", () => {
+  pinForm.classList.toggle("hidden");
+  togglePinBtn.textContent = pinForm.classList.contains("hidden") ? "+ Drop Spawn Pin" : "Close Form";
+});
+
+pinForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const newPin = {
+    title: document.getElementById("pin-title").value.trim(),
+    category: document.getElementById("pin-category").value,
+    district: document.getElementById("pin-district").value.trim(),
+    time: document.getElementById("pin-time").value.trim() || "24/7",
+    votes: 1
+  };
+
+  pins.unshift(newPin);
+  localStorage.setItem("suncoast_pins", JSON.stringify(pins));
+  pinForm.reset();
+  pinForm.classList.add("hidden");
+  togglePinBtn.textContent = "+ Drop Spawn Pin";
+  renderPins();
+});
+
+pinFilterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    pinFilterBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activePinFilter = btn.dataset.pinFilter;
+    renderPins();
+  });
+});
+
+renderPins();
