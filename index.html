@@ -13,6 +13,7 @@
       <ul class="nav-links">
         <li><a href="#countdown">Launch Clock</a></li>
         <li><a href="#lfg">Squad Finder</a></li>
+        <li><a href="#spawn-map">Leonida Intel</a></li>
         <li><a href="#batty-bites">Provisions</a></li>
       </ul>
     </nav>
@@ -30,13 +31,13 @@
   </header>
 
   <main>
+    <!-- Squad-Finder & LFG Hub -->
     <section id="lfg" class="module-section">
       <div class="section-header">
         <h2>Squad-Finder &amp; LFG Hub</h2>
         <button id="toggle-form-btn" class="cta-btn small-btn">+ Post a Squad</button>
       </div>
 
-      <!-- New Squad Form (Hidden by default) -->
       <form id="lfg-form" class="glass-card lfg-form hidden">
         <div class="form-grid">
           <input type="text" id="squad-title" placeholder="Crew / Session Title (e.g. Cayo & Vice Heist)" required>
@@ -62,7 +63,6 @@
         <button type="submit" class="cta-btn">Publish Listing</button>
       </form>
 
-      <!-- Filter Bar -->
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="ALL">All Squads</button>
         <button class="filter-btn" data-filter="PS5">PS5</button>
@@ -72,10 +72,43 @@
         <button class="filter-btn" data-filter="Car Culture & Meets">Car Meets</button>
       </div>
 
-      <!-- Dynamic Squad Grid -->
       <div id="lfg-grid" class="lfg-grid"></div>
     </section>
 
+    <!-- Leonida Spawn & Event Intel -->
+    <section id="spawn-map" class="module-section">
+      <div class="section-header">
+        <h2>Leonida Spawn &amp; Event Intel</h2>
+        <button id="toggle-pin-btn" class="cta-btn small-btn">+ Drop Spawn Pin</button>
+      </div>
+
+      <form id="pin-form" class="glass-card lfg-form hidden">
+        <div class="form-grid">
+          <input type="text" id="pin-title" placeholder="Spawn / Event Name (e.g. Vice Beach Exotic)" required>
+          <select id="pin-category">
+            <option value="Rare Exotics">Rare Exotics</option>
+            <option value="Aircraft & Helipads">Aircraft &amp; Helipads</option>
+            <option value="Strangers & Freaks">Strangers &amp; Freaks</option>
+            <option value="Weapon & Cargo Caches">Weapon &amp; Cargo Caches</option>
+          </select>
+          <input type="text" id="pin-district" placeholder="District / Sector (e.g. Ocean Drive, Gator Keys)" required>
+          <input type="text" id="pin-time" placeholder="Active Window (e.g. 22:00 - 04:00)" value="24/7">
+        </div>
+        <button type="submit" class="cta-btn">Verify &amp; Log Coordinate</button>
+      </form>
+
+      <div class="filter-bar" id="pin-filters">
+        <button class="pin-filter-btn active" data-pin-filter="ALL">All Intel</button>
+        <button class="pin-filter-btn" data-pin-filter="Rare Exotics">Rare Exotics</button>
+        <button class="pin-filter-btn" data-pin-filter="Aircraft & Helipads">Aircraft</button>
+        <button class="pin-filter-btn" data-pin-filter="Strangers & Freaks">Strangers &amp; Freaks</button>
+        <button class="pin-filter-btn" data-pin-filter="Weapon & Cargo Caches">Caches</button>
+      </div>
+
+      <div id="pin-grid" class="lfg-grid"></div>
+    </section>
+
+    <!-- Batty Bites Spotlight -->
     <section id="batty-bites" class="module-section">
       <div class="glass-card spotlight-card">
         <h2>Gaming Session Provisions</h2>
