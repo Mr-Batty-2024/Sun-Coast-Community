@@ -3,9 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Sun Coast Community | GTA VI & Leonida Hub</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hello World</h1>
+  <header class="hero">
+    <nav class="navbar">
+      <div class="logo">SUN COAST <span>COMMUNITY</span></div>
+      <ul class="nav-links">
+        <li><a href="#countdown">Launch Clock</a></li>
+        <li><a href="#lfg">Squad Finder</a></li>
+        <li><a href="#batty-bites">Provisions</a></li>
+      </ul>
+    </nav>
+
+    <section id="countdown" class="countdown-card">
+      <span class="status-badge">Awaiting Official Launch</span>
+      <h1>Welcome to Leonida</h1>
+      <div id="timer" class="timer-grid">
+        <div class="time-box"><span id="days">00</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Seconds</small></div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="lfg" class="module-section">
+      <h2>Squad-Finder &amp; LFG Hub</h2>
+      <div class="lfg-grid">
+        <article class="glass-card">
+          <span class="tag tag-heist">Heists &amp; Masterminds</span>
+          <h3>Pacific &amp; Vice Vault Crew</h3>
+          <p>Platform: PS5 | Mic: Required</p>
+          <span class="slot-status">Open Slot (2/4)</span>
+        </article>
+        <article class="glass-card">
+          <span class="tag tag-cars">Car Culture &amp; Meets</span>
+          <h3>Ocean Drive Midnight Cruise</h3>
+          <p>Platform: PS5 | Mic: Optional</p>
+          <span class="slot-status">Open Slot (6/16)</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="batty-bites" class="module-section">
+      <div class="glass-card spotlight-card">
+        <h2>Gaming Session Provisions</h2>
+        <p>Fuel late-night Leonida runs with freeze-dried treats from <strong>Batty Bites Candy Shop</strong>. Use code <code>SUNCOAST</code> at checkout.</p>
+        <a href="https://www.battybitescandyshop.com" target="_blank" rel="noopener" class="cta-btn">Visit Batty Bites</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
