@@ -1,6 +1,4 @@
-// --- Phase 1: Countdown Engine ---
-// Target milestone date (update anytime as official launch windows shift)
-const TARGET_DATE = new Date("2026-11-19T00:00:00Z").getTime();
+const TARGET_DATE = new Date("2027-05-19T00:00:00Z").getTime();
 
 const daysEl = document.getElementById("days");
 const hoursEl = document.getElementById("hours");
@@ -13,58 +11,30 @@ function padZero(num) {
 }
 
 function updateCountdown() {
-  const now = Date.now();
-  const distance = TARGET_DATE - now;
-
+  const distance = TARGET_DATE - Date.now();
   if (distance <= 0) {
     daysEl.textContent = "00";
     hoursEl.textContent = "00";
     minutesEl.textContent = "00";
     secondsEl.textContent = "00";
-    if (badgeEl) {
-      badgeEl.textContent = "Leonida Servers Live";
-    }
+    if (badgeEl) badgeEl.textContent = "Leonida Servers Live";
     clearInterval(timerInterval);
     return;
   }
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-  daysEl.textContent = padZero(days);
-  hoursEl.textContent = padZero(hours);
-  minutesEl.textContent = padZero(minutes);
-  secondsEl.textContent = padZero(seconds);
+  daysEl.textContent = padZero(Math.floor(distance / (1000 * 60 * 60 * 24)));
+  hoursEl.textContent = padZero(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+  minutesEl.textContent = padZero(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+  secondsEl.textContent = padZero(Math.floor((distance % (1000 * 60)) / 1000));
 }
 
 updateCountdown();
 const timerInterval = setInterval(updateCountdown, 1000);
 
-// --- Phase 2: Squad-Finder & LFG Hub ---
 const DEFAULT_SQUADS = [
-  {
-    title: "Pacific & Vice Vault Crew",
-    mode: "Heists & Masterminds",
-    platform: "PS5",
-    mic: "Required",
-    slots: "2/4"
-  },
-  {
-    title: "Ocean Drive Midnight Cruise",
-    mode: "Car Culture & Meets",
-    platform: "PS5",
-    mic: "Optional",
-    slots: "6/16"
-  },
-  {
-    title: "Leonida Nightclub & Cargo Grind",
-    mode: "Grinding & Business",
-    platform: "Xbox Series X|S",
-    mic: "Optional",
-    slots: "3/4"
-  }
+  { title: "Pacific & Vice Vault Crew", mode: "Heists & Masterminds", platform: "PS5", mic: "Required", slots: "2/4" },
+  { title: "Ocean Drive Midnight Cruise", mode: "Car Culture & Meets", platform: "PS5", mic: "Optional", slots: "6/16" },
+  { title: "Leonida Nightclub & Cargo Grind", mode: "Grinding & Business", platform: "Xbox Series X|S", mic: "Optional", slots: "3/4" }
 ];
 
 let squads = JSON.parse(localStorage.getItem("suncoast_squads")) || DEFAULT_SQUADS;
@@ -73,13 +43,17 @@ let activeFilter = "ALL";
 const lfgGrid = document.getElementById("lfg-grid");
 const lfgForm = document.getElementById("lfg-form");
 const toggleFormBtn = document.getElementById("toggle-form-btn");
+const resetSquadsBtn = document.getElementById("reset-squads-btn");
 const filterBtns = document.querySelectorAll(".filter-btn");
 
+function saveSquads() {
+  localStorage.setItem("suncoast_squads", JSON.stringify(squads));
+}
+
 function renderSquads() {
-  const filtered = squads.filter((squad) => {
-    if (activeFilter === "ALL") return true;
-    return squad.platform === activeFilter || squad.mode === activeFilter;
-  });
+  const filtered = squads
+    .map((squad, idx) => ({ ...squad, _idx: idx }))
+    .filter((squad) => activeFilter === "ALL" || squad.platform === activeFilter || squad.mode === activeFilter);
 
   if (filtered.length === 0) {
     lfgGrid.innerHTML = `<p style="color: var(--text-muted);">No active squads match this filter yet. Click "+ Post a Squad" to start one!</p>`;
@@ -94,11 +68,22 @@ function renderSquads() {
           <span class="tag ${tagClass}">${squad.mode}</span>
           <h3>${squad.title}</h3>
           <p>Platform: ${squad.platform} | Mic: ${squad.mic}</p>
-          <span class="slot-status">Open Slot (${squad.slots})</span>
+          <div class="card-footer">
+            <span class="slot-status">Open Slot (${squad.slots})</span>
+            <button class="delete-btn del-squad-btn" data-index="${squad._idx}">Delete</button>
+          </div>
         </article>
       `;
     })
     .join("");
+
+  document.querySelectorAll(".del-squad-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      squads.splice(Number(btn.dataset.index), 1);
+      saveSquads();
+      renderSquads();
+    });
+  });
 }
 
 toggleFormBtn.addEventListener("click", () => {
@@ -106,18 +91,22 @@ toggleFormBtn.addEventListener("click", () => {
   toggleFormBtn.textContent = lfgForm.classList.contains("hidden") ? "+ Post a Squad" : "Close Form";
 });
 
+resetSquadsBtn.addEventListener("click", () => {
+  squads = DEFAULT_SQUADS.map((s) => ({ ...s }));
+  saveSquads();
+  renderSquads();
+});
+
 lfgForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const newSquad = {
+  squads.unshift({
     title: document.getElementById("squad-title").value.trim(),
     mode: document.getElementById("squad-mode").value,
     platform: document.getElementById("squad-platform").value,
     mic: document.getElementById("squad-mic").value,
     slots: document.getElementById("squad-slots").value.trim()
-  };
-
-  squads.unshift(newSquad);
-  localStorage.setItem("suncoast_squads", JSON.stringify(squads));
+  });
+  saveSquads();
   lfgForm.reset();
   lfgForm.classList.add("hidden");
   toggleFormBtn.textContent = "+ Post a Squad";
@@ -135,29 +124,10 @@ filterBtns.forEach((btn) => {
 
 renderSquads();
 
-// --- Phase 4 Preview: Leonida Spawn & Event Intel ---
 const DEFAULT_PINS = [
-  {
-    title: "Chrome Grotti Carbonizzare Spawn",
-    category: "Rare Exotics",
-    district: "Starfish Island Causeway",
-    time: "23:00 - 03:00",
-    votes: 18
-  },
-  {
-    title: "Swamp Airboat & Hovercraft Drop",
-    category: "Aircraft & Helipads",
-    district: "Grassrivers North Pier",
-    time: "24/7",
-    votes: 12
-  },
-  {
-    title: "Vice Port Midnight Arms Cache",
-    category: "Weapon & Cargo Caches",
-    district: "Viceport Docks Gate 4",
-    time: "01:00 - 04:00",
-    votes: 24
-  }
+  { title: "Chrome Grotti Carbonizzare Spawn", category: "Rare Exotics", district: "Starfish Island Causeway", time: "23:00 - 03:00", votes: 18 },
+  { title: "Swamp Airboat & Hovercraft Drop", category: "Aircraft & Helipads", district: "Grassrivers North Pier", time: "24/7", votes: 12 },
+  { title: "Vice Port Midnight Arms Cache", category: "Weapon & Cargo Caches", district: "Viceport Docks Gate 4", time: "01:00 - 04:00", votes: 24 }
 ];
 
 let pins = JSON.parse(localStorage.getItem("suncoast_pins")) || DEFAULT_PINS;
@@ -166,13 +136,17 @@ let activePinFilter = "ALL";
 const pinGrid = document.getElementById("pin-grid");
 const pinForm = document.getElementById("pin-form");
 const togglePinBtn = document.getElementById("toggle-pin-btn");
+const resetPinsBtn = document.getElementById("reset-pins-btn");
 const pinFilterBtns = document.querySelectorAll(".pin-filter-btn");
 
+function savePins() {
+  localStorage.setItem("suncoast_pins", JSON.stringify(pins));
+}
+
 function renderPins() {
-  const filtered = pins.filter((pin) => {
-    if (activePinFilter === "ALL") return true;
-    return pin.category === activePinFilter;
-  });
+  const filtered = pins
+    .map((pin, idx) => ({ ...pin, _idx: idx }))
+    .filter((pin) => activePinFilter === "ALL" || pin.category === activePinFilter);
 
   if (filtered.length === 0) {
     pinGrid.innerHTML = `<p style="color: var(--text-muted);">No intel pins logged in this category yet. Click "+ Drop Spawn Pin" to add one!</p>`;
@@ -180,7 +154,7 @@ function renderPins() {
   }
 
   pinGrid.innerHTML = filtered
-    .map((pin, index) => {
+    .map((pin) => {
       const tagClass = pin.category.includes("Exotics")
         ? "tag-heist"
         : pin.category.includes("Caches")
@@ -193,7 +167,10 @@ function renderPins() {
           <p>Sector: ${pin.district} | Window: ${pin.time}</p>
           <div class="card-footer">
             <span class="slot-status">Verified Intel</span>
-            <button class="upvote-btn" data-index="${index}">▲ Verify (${pin.votes})</button>
+            <div class="btn-group">
+              <button class="upvote-btn" data-index="${pin._idx}">▲ Verify (${pin.votes})</button>
+              <button class="delete-btn del-pin-btn" data-index="${pin._idx}">Delete</button>
+            </div>
           </div>
         </article>
       `;
@@ -202,9 +179,16 @@ function renderPins() {
 
   document.querySelectorAll(".upvote-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.index);
-      pins[idx].votes += 1;
-      localStorage.setItem("suncoast_pins", JSON.stringify(pins));
+      pins[Number(btn.dataset.index)].votes += 1;
+      savePins();
+      renderPins();
+    });
+  });
+
+  document.querySelectorAll(".del-pin-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pins.splice(Number(btn.dataset.index), 1);
+      savePins();
       renderPins();
     });
   });
@@ -215,18 +199,22 @@ togglePinBtn.addEventListener("click", () => {
   togglePinBtn.textContent = pinForm.classList.contains("hidden") ? "+ Drop Spawn Pin" : "Close Form";
 });
 
+resetPinsBtn.addEventListener("click", () => {
+  pins = DEFAULT_PINS.map((p) => ({ ...p }));
+  savePins();
+  renderPins();
+});
+
 pinForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const newPin = {
+  pins.unshift({
     title: document.getElementById("pin-title").value.trim(),
     category: document.getElementById("pin-category").value,
     district: document.getElementById("pin-district").value.trim(),
     time: document.getElementById("pin-time").value.trim() || "24/7",
     votes: 1
-  };
-
-  pins.unshift(newPin);
-  localStorage.setItem("suncoast_pins", JSON.stringify(pins));
+  });
+  savePins();
   pinForm.reset();
   pinForm.classList.add("hidden");
   togglePinBtn.textContent = "+ Drop Spawn Pin";
