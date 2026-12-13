@@ -1,4 +1,5 @@
-const TARGET_DATE = new Date("2027-05-19T00:00:00Z").getTime();
+// Set OFFICIAL_RELEASE_DATE to an ISO string (e.g. "2026-11-19T00:00:00Z") once announced
+const OFFICIAL_RELEASE_DATE = null;
 
 const daysEl = document.getElementById("days");
 const hoursEl = document.getElementById("hours");
@@ -10,18 +11,36 @@ function padZero(num) {
   return String(num).padStart(2, "0");
 }
 
+function setUnannouncedClock() {
+  daysEl.textContent = "--";
+  hoursEl.textContent = "--";
+  minutesEl.textContent = "--";
+  secondsEl.textContent = "--";
+  if (badgeEl) badgeEl.textContent = "Awaiting Official Launch Date";
+}
+
+let timerInterval = null;
+
 function updateCountdown() {
-  const distance = TARGET_DATE - Date.now();
+  if (!OFFICIAL_RELEASE_DATE) {
+    setUnannouncedClock();
+    return;
+  }
+
+  const targetTime = new Date(OFFICIAL_RELEASE_DATE).getTime();
+  const distance = targetTime - Date.now();
+
   if (distance <= 0) {
     daysEl.textContent = "00";
     hoursEl.textContent = "00";
     minutesEl.textContent = "00";
     secondsEl.textContent = "00";
     if (badgeEl) badgeEl.textContent = "Leonida Servers Live";
-    clearInterval(timerInterval);
+    if (timerInterval) clearInterval(timerInterval);
     return;
   }
 
+  if (badgeEl) badgeEl.textContent = "Official Launch Countdown";
   daysEl.textContent = padZero(Math.floor(distance / (1000 * 60 * 60 * 24)));
   hoursEl.textContent = padZero(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
   minutesEl.textContent = padZero(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
@@ -29,7 +48,9 @@ function updateCountdown() {
 }
 
 updateCountdown();
-const timerInterval = setInterval(updateCountdown, 1000);
+if (OFFICIAL_RELEASE_DATE) {
+  timerInterval = setInterval(updateCountdown, 1000);
+}
 
 const DEFAULT_SQUADS = [
   { title: "Pacific & Vice Vault Crew", mode: "Heists & Masterminds", platform: "PS5", mic: "Required", slots: "2/4" },
@@ -39,11 +60,15 @@ const DEFAULT_SQUADS = [
 
 let squads = JSON.parse(localStorage.getItem("suncoast_squads")) || DEFAULT_SQUADS;
 let activeFilter = "ALL";
+let squadQuery = "";
+let squadSort = "newest";
 
 const lfgGrid = document.getElementById("lfg-grid");
 const lfgForm = document.getElementById("lfg-form");
 const toggleFormBtn = document.getElementById("toggle-form-btn");
 const resetSquadsBtn = document.getElementById("reset-squads-btn");
+const squadSearchInput = document.getElementById("squad-search");
+const squadSortSelect = document.getElementById("squad-sort");
 const filterBtns = document.querySelectorAll(".filter-btn");
 
 function saveSquads() {
@@ -51,12 +76,21 @@ function saveSquads() {
 }
 
 function renderSquads() {
-  const filtered = squads
+  let filtered = squads
     .map((squad, idx) => ({ ...squad, _idx: idx }))
-    .filter((squad) => activeFilter === "ALL" || squad.platform === activeFilter || squad.mode === activeFilter);
+    .filter((squad) => activeFilter === "ALL" || squad.platform === activeFilter || squad.mode === activeFilter)
+    .filter((squad) => {
+      if (!squadQuery) return true;
+      const haystack = `${squad.title} ${squad.mode} ${squad.platform} ${squad.mic}`.toLowerCase();
+      return haystack.includes(squadQuery);
+    });
+
+  if (squadSort === "az") {
+    filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+  }
 
   if (filtered.length === 0) {
-    lfgGrid.innerHTML = `<p style="color: var(--text-muted);">No active squads match this filter yet. Click "+ Post a Squad" to start one!</p>`;
+    lfgGrid.innerHTML = `<p style="color: var(--text-muted);">No active squads match your search or filter. Click "+ Post a Squad" to start one!</p>`;
     return;
   }
 
@@ -93,9 +127,25 @@ toggleFormBtn.addEventListener("click", () => {
 
 resetSquadsBtn.addEventListener("click", () => {
   squads = DEFAULT_SQUADS.map((s) => ({ ...s }));
+  squadQuery = "";
+  if (squadSearchInput) squadSearchInput.value = "";
   saveSquads();
   renderSquads();
 });
+
+if (squadSearchInput) {
+  squadSearchInput.addEventListener("input", () => {
+    squadQuery = squadSearchInput.value.trim().toLowerCase();
+    renderSquads();
+  });
+}
+
+if (squadSortSelect) {
+  squadSortSelect.addEventListener("change", () => {
+    squadSort = squadSortSelect.value;
+    renderSquads();
+  });
+}
 
 lfgForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -218,11 +268,15 @@ const DEFAULT_PINS = [
 
 let pins = JSON.parse(localStorage.getItem("suncoast_pins")) || DEFAULT_PINS;
 let activePinFilter = "ALL";
+let pinQuery = "";
+let pinSort = "newest";
 
 const pinGrid = document.getElementById("pin-grid");
 const pinForm = document.getElementById("pin-form");
 const togglePinBtn = document.getElementById("toggle-pin-btn");
 const resetPinsBtn = document.getElementById("reset-pins-btn");
+const pinSearchInput = document.getElementById("pin-search");
+const pinSortSelect = document.getElementById("pin-sort");
 const pinFilterBtns = document.querySelectorAll(".pin-filter-btn");
 
 function savePins() {
@@ -230,12 +284,21 @@ function savePins() {
 }
 
 function renderPins() {
-  const filtered = pins
+  let filtered = pins
     .map((pin, idx) => ({ ...pin, _idx: idx }))
-    .filter((pin) => activePinFilter === "ALL" || pin.category === activePinFilter);
+    .filter((pin) => activePinFilter === "ALL" || pin.category === activePinFilter)
+    .filter((pin) => {
+      if (!pinQuery) return true;
+      const haystack = `${pin.title} ${pin.category} ${pin.district} ${pin.time}`.toLowerCase();
+      return haystack.includes(pinQuery);
+    });
+
+  if (pinSort === "votes") {
+    filtered = [...filtered].sort((a, b) => b.votes - a.votes);
+  }
 
   if (filtered.length === 0) {
-    pinGrid.innerHTML = `<p style="color: var(--text-muted);">No intel pins logged in this category yet. Click "+ Drop Spawn Pin" to add one!</p>`;
+    pinGrid.innerHTML = `<p style="color: var(--text-muted);">No intel pins match your search or category. Click "+ Drop Spawn Pin" to add one!</p>`;
     return;
   }
 
@@ -287,9 +350,25 @@ togglePinBtn.addEventListener("click", () => {
 
 resetPinsBtn.addEventListener("click", () => {
   pins = DEFAULT_PINS.map((p) => ({ ...p }));
+  pinQuery = "";
+  if (pinSearchInput) pinSearchInput.value = "";
   savePins();
   renderPins();
 });
+
+if (pinSearchInput) {
+  pinSearchInput.addEventListener("input", () => {
+    pinQuery = pinSearchInput.value.trim().toLowerCase();
+    renderPins();
+  });
+}
+
+if (pinSortSelect) {
+  pinSortSelect.addEventListener("change", () => {
+    pinSort = pinSortSelect.value;
+    renderPins();
+  });
+}
 
 pinForm.addEventListener("submit", (e) => {
   e.preventDefault();
