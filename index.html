@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sun Coast Community | GTA VI & Leonida Hub</title>
+  <title>Sun Coast Community | GTA VI &amp; Leonida Hub</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,20 +32,22 @@
   </header>
 
   <main>
-    <!-- Squad-Finder & LFG Hub -->
     <section id="lfg" class="module-section">
       <div class="section-header">
         <h2>Squad-Finder &amp; LFG Hub</h2>
-        <button id="toggle-form-btn" class="cta-btn small-btn">+ Post a Squad</button>
+        <div class="action-group">
+          <button id="reset-squads-btn" class="secondary-btn">Reset Defaults</button>
+          <button id="toggle-form-btn" class="cta-btn small-btn">+ Post a Squad</button>
+        </div>
       </div>
 
       <form id="lfg-form" class="glass-card lfg-form hidden">
         <div class="form-grid">
-          <input type="text" id="squad-title" placeholder="Crew / Session Title (e.g. Cayo & Vice Heist)" required>
+          <input type="text" id="squad-title" placeholder="Crew / Session Title (e.g. Cayo &amp; Vice Heist)" required>
           <select id="squad-mode">
-            <option value="Heists & Masterminds">Heists &amp; Masterminds</option>
-            <option value="Grinding & Business">Grinding &amp; Business</option>
-            <option value="Car Culture & Meets">Car Culture &amp; Meets</option>
+            <option value="Heists &amp; Masterminds">Heists &amp; Masterminds</option>
+            <option value="Grinding &amp; Business">Grinding &amp; Business</option>
+            <option value="Car Culture &amp; Meets">Car Culture &amp; Meets</option>
             <option value="Serious Roleplay (RP)">Serious Roleplay (RP)</option>
             <option value="Competitive PvP">Competitive PvP</option>
           </select>
@@ -69,18 +71,20 @@
         <button class="filter-btn" data-filter="PS5">PS5</button>
         <button class="filter-btn" data-filter="Xbox Series X|S">Xbox</button>
         <button class="filter-btn" data-filter="PC">PC</button>
-        <button class="filter-btn" data-filter="Heists & Masterminds">Heists</button>
-        <button class="filter-btn" data-filter="Car Culture & Meets">Car Meets</button>
+        <button class="filter-btn" data-filter="Heists &amp; Masterminds">Heists</button>
+        <button class="filter-btn" data-filter="Car Culture &amp; Meets">Car Meets</button>
       </div>
 
       <div id="lfg-grid" class="lfg-grid"></div>
     </section>
 
-    <!-- Leonida Spawn & Event Intel -->
     <section id="spawn-map" class="module-section">
       <div class="section-header">
         <h2>Leonida Spawn &amp; Event Intel</h2>
-        <button id="toggle-pin-btn" class="cta-btn small-btn">+ Drop Spawn Pin</button>
+        <div class="action-group">
+          <button id="reset-pins-btn" class="secondary-btn">Reset Defaults</button>
+          <button id="toggle-pin-btn" class="cta-btn small-btn">+ Drop Spawn Pin</button>
+        </div>
       </div>
 
       <form id="pin-form" class="glass-card lfg-form hidden">
@@ -88,9 +92,9 @@
           <input type="text" id="pin-title" placeholder="Spawn / Event Name (e.g. Vice Beach Exotic)" required>
           <select id="pin-category">
             <option value="Rare Exotics">Rare Exotics</option>
-            <option value="Aircraft & Helipads">Aircraft &amp; Helipads</option>
-            <option value="Strangers & Freaks">Strangers &amp; Freaks</option>
-            <option value="Weapon & Cargo Caches">Weapon &amp; Cargo Caches</option>
+            <option value="Aircraft &amp; Helipads">Aircraft &amp; Helipads</option>
+            <option value="Strangers &amp; Freaks">Strangers &amp; Freaks</option>
+            <option value="Weapon &amp; Cargo Caches">Weapon &amp; Cargo Caches</option>
           </select>
           <input type="text" id="pin-district" placeholder="District / Sector (e.g. Ocean Drive, Gator Keys)" required>
           <input type="text" id="pin-time" placeholder="Active Window (e.g. 22:00 - 04:00)" value="24/7">
@@ -101,24 +105,31 @@
       <div class="filter-bar" id="pin-filters">
         <button class="pin-filter-btn active" data-pin-filter="ALL">All Intel</button>
         <button class="pin-filter-btn" data-pin-filter="Rare Exotics">Rare Exotics</button>
-        <button class="pin-filter-btn" data-pin-filter="Aircraft & Helipads">Aircraft</button>
-        <button class="pin-filter-btn" data-pin-filter="Strangers & Freaks">Strangers &amp; Freaks</button>
-        <button class="pin-filter-btn" data-pin-filter="Weapon & Cargo Caches">Caches</button>
+        <button class="pin-filter-btn" data-pin-filter="Aircraft &amp; Helipads">Aircraft</button>
+        <button class="pin-filter-btn" data-pin-filter="Strangers &amp; Freaks">Strangers &amp; Freaks</button>
+        <button class="pin-filter-btn" data-pin-filter="Weapon &amp; Cargo Caches">Caches</button>
       </div>
 
       <div id="pin-grid" class="lfg-grid"></div>
     </section>
 
-    <!-- Batty Bites Spotlight -->
     <section id="batty-bites" class="module-section">
       <div class="glass-card spotlight-card">
         <h2>Gaming Session Provisions</h2>
-        <p>Fuel late-night Leonida runs with freeze-dried treats from <strong>Batty Bites Candy Shop</strong>. Use code <code>SUNCOAST</code> at checkout.</p>
-        <a href="https://www.battybitescandyshop.com" target="_blank" rel="noopener" class="cta-btn">Visit Batty Bites</a>
+        <p>
+          Fuel late-night Leonida runs with freeze-dried treats from
+          <strong>Batty Bites Candy Shop</strong>.
+          Use code <code>SUNCOAST</code> at checkout.
+        </p>
+        <a
+          href="https://www.battybitescandyshop.com"
+          target="_blank"
+          rel="noopener"
+          class="cta-btn"
+        >Visit Batty Bites</a>
       </div>
     </section>
 
-    <!-- Community Tip Jar & Supporter Tiers -->
     <section id="tip-jar" class="module-section">
       <h2>Community Tip Jar &amp; Supporter Tiers</h2>
       <div class="lfg-grid">
@@ -126,19 +137,36 @@
           <span class="tag tag-cars">Street Level</span>
           <h3>Block Runner</h3>
           <p>Helps keep static hosting, map pins, and LFG listings running fast for the crew.</p>
-          <a href="https://square.link/u/MhQ2auBH" target="_blank" rel="noopener" class="cta-btn small-btn">Tip via Square</a>
+          <a
+            href="https://square.link/u/MhQ2auBH"
+            target="_blank"
+            rel="noopener"
+            class="cta-btn small-btn"
+          >Tip via Square</a>
         </article>
+
         <article class="glass-card tier-card">
           <span class="tag tag-heist">Syndicate</span>
           <h3>Vice Enforcer</h3>
           <p>Supports custom assets, event coordination, and server upgrades across Leonida.</p>
-          <a href="https://square.link/u/MhQ2auBH" target="_blank" rel="noopener" class="cta-btn small-btn">Tip via Square</a>
+          <a
+            href="https://square.link/u/MhQ2auBH"
+            target="_blank"
+            rel="noopener"
+            class="cta-btn small-btn"
+          >Tip via Square</a>
         </article>
+
         <article class="glass-card tier-card">
           <span class="tag tag-amber">Cartel Patron</span>
           <h3>Sun Coast Kingpin</h3>
           <p>Major backer helping fund future live features, custom tools, and community giveaways.</p>
-          <a href="https://square.link/u/MhQ2auBH" target="_blank" rel="noopener" class="cta-btn small-btn">Tip via Square</a>
+          <a
+            href="https://square.link/u/MhQ2auBH"
+            target="_blank"
+            rel="noopener"
+            class="cta-btn small-btn"
+          >Tip via Square</a>
         </article>
       </div>
     </section>
