@@ -40,6 +40,7 @@ body {
   font-weight: 800;
   letter-spacing: 2px;
   color: var(--neon-cyan);
+  text-decoration: none;
   text-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
 }
 
@@ -63,12 +64,17 @@ body {
   transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active-link {
   color: var(--neon-cyan);
 }
 
 .hero {
   padding-bottom: 2rem;
+}
+
+.compact-hero {
+  padding-bottom: 0.5rem;
 }
 
 .countdown-card {
@@ -143,6 +149,10 @@ main {
 
 .module-section {
   margin-top: 3.25rem;
+}
+
+.first-section {
+  margin-top: 1rem;
 }
 
 .module-section h2 {
