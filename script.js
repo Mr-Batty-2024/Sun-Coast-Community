@@ -317,3 +317,34 @@ pinFilterBtns.forEach((btn) => {
 });
 
 renderPins();
+
+function bindCopyButton(buttonEl, textToCopy, defaultLabel, copiedLabel) {
+  if (!buttonEl) return;
+  buttonEl.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      buttonEl.textContent = copiedLabel;
+      buttonEl.classList.add("copied");
+      setTimeout(() => {
+        buttonEl.textContent = defaultLabel;
+        buttonEl.classList.remove("copied");
+      }, 2000);
+    } catch {
+      buttonEl.textContent = textToCopy;
+    }
+  });
+}
+
+bindCopyButton(
+  document.getElementById("copy-promo-btn"),
+  "SUNCOAST",
+  "Copy Code: SUNCOAST",
+  "Copied SUNCOAST!"
+);
+
+bindCopyButton(
+  document.getElementById("share-site-btn"),
+  window.location.origin + window.location.pathname,
+  "Share Hub Link",
+  "Hub Link Copied!"
+);
