@@ -124,6 +124,92 @@ filterBtns.forEach((btn) => {
 
 renderSquads();
 
+const DEFAULT_ROSTER = [
+  { tag: "Mr-Batty-2024", role: "Crew Founder", platform: "PS5", status: "Online" },
+  { tag: "ViceValkyrie", role: "Heist Leader", platform: "PS5", status: "In Lobby" },
+  { tag: "GatorDrift99", role: "Wheelman & Racer", platform: "Xbox Series X|S", status: "Standby" }
+];
+
+let roster = JSON.parse(localStorage.getItem("suncoast_roster")) || DEFAULT_ROSTER;
+
+const rosterGrid = document.getElementById("roster-grid");
+const rosterForm = document.getElementById("roster-form");
+const toggleRosterBtn = document.getElementById("toggle-roster-btn");
+const resetRosterBtn = document.getElementById("reset-roster-btn");
+
+function saveRoster() {
+  localStorage.setItem("suncoast_roster", JSON.stringify(roster));
+}
+
+function renderRoster() {
+  if (roster.length === 0) {
+    rosterGrid.innerHTML = `<p style="color: var(--text-muted);">No members on the roster yet. Click "+ Join Roster" to add your handle!</p>`;
+    return;
+  }
+
+  rosterGrid.innerHTML = roster
+    .map((member, idx) => {
+      const tagClass = member.role.includes("Founder")
+        ? "tag-amber"
+        : member.role.includes("Heist")
+        ? "tag-heist"
+        : "tag-cars";
+      const statusClass = member.status === "Online"
+        ? "status-online"
+        : member.status === "In Lobby"
+        ? "status-lobby"
+        : "";
+      return `
+        <article class="glass-card">
+          <span class="tag ${tagClass}">${member.role}</span>
+          <h3>${member.tag}</h3>
+          <p>Platform: ${member.platform}</p>
+          <div class="card-footer">
+            <span class="slot-status ${statusClass}">● ${member.status}</span>
+            <button class="delete-btn del-roster-btn" data-index="${idx}">Remove</button>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  document.querySelectorAll(".del-roster-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      roster.splice(Number(btn.dataset.index), 1);
+      saveRoster();
+      renderRoster();
+    });
+  });
+}
+
+toggleRosterBtn.addEventListener("click", () => {
+  rosterForm.classList.toggle("hidden");
+  toggleRosterBtn.textContent = rosterForm.classList.contains("hidden") ? "+ Join Roster" : "Close Form";
+});
+
+resetRosterBtn.addEventListener("click", () => {
+  roster = DEFAULT_ROSTER.map((m) => ({ ...m }));
+  saveRoster();
+  renderRoster();
+});
+
+rosterForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  roster.unshift({
+    tag: document.getElementById("member-tag").value.trim(),
+    role: document.getElementById("member-role").value,
+    platform: document.getElementById("member-platform").value,
+    status: document.getElementById("member-status").value
+  });
+  saveRoster();
+  rosterForm.reset();
+  rosterForm.classList.add("hidden");
+  toggleRosterBtn.textContent = "+ Join Roster";
+  renderRoster();
+});
+
+renderRoster();
+
 const DEFAULT_PINS = [
   { title: "Chrome Grotti Carbonizzare Spawn", category: "Rare Exotics", district: "Starfish Island Causeway", time: "23:00 - 03:00", votes: 18 },
   { title: "Swamp Airboat & Hovercraft Drop", category: "Aircraft & Helipads", district: "Grassrivers North Pier", time: "24/7", votes: 12 },
