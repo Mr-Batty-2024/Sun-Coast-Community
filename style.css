@@ -3,6 +3,7 @@
   --neon-cyan: #06b6d4;
   --sunset-amber: #f59e0b;
   --sunset-gold: #fbbf24;
+  --online-green: #22c55e;
   --bg-twilight: #0f172a;
   --bg-obsidian: #020617;
   --glass-surface: rgba(30, 41, 59, 0.7);
@@ -213,6 +214,14 @@ main {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--sunset-gold);
+}
+
+.status-online {
+  color: var(--online-green);
+}
+
+.status-lobby {
+  color: var(--neon-cyan);
 }
 
 .card-footer {
