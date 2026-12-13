@@ -9,19 +9,17 @@
 <body>
   <header class="hero">
     <nav class="navbar">
-      <div class="logo">SUN COAST <span>COMMUNITY</span></div>
+      <a href="index.html" class="logo">SUN COAST <span>COMMUNITY</span></a>
       <ul class="nav-links">
-        <li><a href="#countdown">Launch Clock</a></li>
-        <li><a href="#lfg">Squad Finder</a></li>
-        <li><a href="#roster">Crew Roster</a></li>
-        <li><a href="#spawn-map">Leonida Intel</a></li>
-        <li><a href="#batty-bites">Provisions</a></li>
-        <li><a href="#tip-jar">Tip Jar</a></li>
+        <li><a href="index.html" class="active-link">Hub Home</a></li>
+        <li><a href="lfg.html">Squad &amp; Crew Hub</a></li>
+        <li><a href="intel.html">Leonida Intel</a></li>
+        <li><a href="support.html">Tip Jar &amp; Provisions</a></li>
       </ul>
     </nav>
 
     <section id="countdown" class="countdown-card">
-      <span class="status-badge">Awaiting Official Launch</span>
+      <span class="status-badge">Awaiting Official Launch Date</span>
       <h1>Welcome to Leonida</h1>
       <div id="timer" class="timer-grid">
         <div class="time-box"><span id="days">--</span><small>Days</small></div>
@@ -33,147 +31,30 @@
   </header>
 
   <main>
-    <section id="lfg" class="module-section">
-      <div class="section-header">
-        <h2>Squad-Finder &amp; LFG Hub</h2>
-        <div class="action-group">
-          <button id="reset-squads-btn" class="secondary-btn">Reset Defaults</button>
-          <button id="toggle-form-btn" class="cta-btn small-btn">+ Post a Squad</button>
-        </div>
+    <section class="module-section">
+      <h2>Community Hubs</h2>
+      <div class="lfg-grid">
+        <article class="glass-card tier-card">
+          <span class="tag tag-cars">LFG &amp; Roster</span>
+          <h3>Squad Finder &amp; Crew Roster</h3>
+          <p>Post heist crews, car meets, and grind sessions, or add your gamertag to the active crew roster.</p>
+          <a href="lfg.html" class="cta-btn small-btn">Open Squad &amp; Crew Hub</a>
+        </article>
+
+        <article class="glass-card tier-card">
+          <span class="tag tag-heist">Spawn &amp; Event Intel</span>
+          <h3>Leonida Spawn &amp; Event Board</h3>
+          <p>Log, filter, search, and verify rare vehicle spawns, aircraft drops, Strangers &amp; Freaks, and caches.</p>
+          <a href="intel.html" class="cta-btn small-btn">Open Leonida Intel</a>
+        </article>
+
+        <article class="glass-card tier-card">
+          <span class="tag tag-amber">Provisions &amp; Support</span>
+          <h3>Batty Bites &amp; Tip Jar</h3>
+          <p>Grab freeze-dried gaming snacks with code SUNCOAST or back the hub through Square supporter tiers.</p>
+          <a href="support.html" class="cta-btn small-btn">Open Provisions &amp; Tip Jar</a>
+        </article>
       </div>
-
-      <form id="lfg-form" class="glass-card lfg-form hidden">
-        <div class="form-grid">
-          <input type="text" id="squad-title" placeholder="Crew / Session Title (e.g. Cayo &amp; Vice Heist)" required>
-          <select id="squad-mode">
-            <option value="Heists &amp; Masterminds">Heists &amp; Masterminds</option>
-            <option value="Grinding &amp; Business">Grinding &amp; Business</option>
-            <option value="Car Culture &amp; Meets">Car Culture &amp; Meets</option>
-            <option value="Serious Roleplay (RP)">Serious Roleplay (RP)</option>
-            <option value="Competitive PvP">Competitive PvP</option>
-          </select>
-          <select id="squad-platform">
-            <option value="PS5">PS5</option>
-            <option value="Xbox Series X|S">Xbox Series X|S</option>
-            <option value="PC">PC</option>
-          </select>
-          <select id="squad-mic">
-            <option value="Required">Mic: Required</option>
-            <option value="Optional">Mic: Optional</option>
-            <option value="Listen-Only">Mic: Listen-Only</option>
-          </select>
-          <input type="text" id="squad-slots" placeholder="Slots (e.g. 2/4)" value="1/4" required>
-        </div>
-        <button type="submit" class="cta-btn">Publish Listing</button>
-      </form>
-
-      <div class="search-sort-bar">
-        <input
-          type="search"
-          id="squad-search"
-          class="search-input"
-          placeholder="Search squads by title, mode, or platform..."
-        >
-        <select id="squad-sort" class="sort-select">
-          <option value="newest">Sort: Newest First</option>
-          <option value="az">Sort: A to Z</option>
-        </select>
-      </div>
-
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="ALL">All Squads</button>
-        <button class="filter-btn" data-filter="PS5">PS5</button>
-        <button class="filter-btn" data-filter="Xbox Series X|S">Xbox</button>
-        <button class="filter-btn" data-filter="PC">PC</button>
-        <button class="filter-btn" data-filter="Heists &amp; Masterminds">Heists</button>
-        <button class="filter-btn" data-filter="Car Culture &amp; Meets">Car Meets</button>
-      </div>
-
-      <div id="lfg-grid" class="lfg-grid"></div>
-    </section>
-
-    <section id="roster" class="module-section">
-      <div class="section-header">
-        <h2>Sun Coast Crew Roster</h2>
-        <div class="action-group">
-          <button id="reset-roster-btn" class="secondary-btn">Reset Defaults</button>
-          <button id="toggle-roster-btn" class="cta-btn small-btn">+ Join Roster</button>
-        </div>
-      </div>
-
-      <form id="roster-form" class="glass-card lfg-form hidden">
-        <div class="form-grid">
-          <input type="text" id="member-tag" placeholder="Gamertag / Handle (e.g. Mr-Batty-2024)" required>
-          <select id="member-role">
-            <option value="Crew Founder">Crew Founder</option>
-            <option value="Heist Leader">Heist Leader</option>
-            <option value="Wheelman &amp; Racer">Wheelman &amp; Racer</option>
-            <option value="Intel Scout">Intel Scout</option>
-            <option value="Enforcer">Enforcer</option>
-          </select>
-          <select id="member-platform">
-            <option value="PS5">PS5</option>
-            <option value="Xbox Series X|S">Xbox Series X|S</option>
-            <option value="PC">PC</option>
-          </select>
-          <select id="member-status">
-            <option value="Online">Online</option>
-            <option value="In Lobby">In Lobby</option>
-            <option value="Standby">Standby</option>
-          </select>
-        </div>
-        <button type="submit" class="cta-btn">Add to Roster</button>
-      </form>
-
-      <div id="roster-grid" class="lfg-grid"></div>
-    </section>
-
-    <section id="spawn-map" class="module-section">
-      <div class="section-header">
-        <h2>Leonida Spawn &amp; Event Intel</h2>
-        <div class="action-group">
-          <button id="reset-pins-btn" class="secondary-btn">Reset Defaults</button>
-          <button id="toggle-pin-btn" class="cta-btn small-btn">+ Drop Spawn Pin</button>
-        </div>
-      </div>
-
-      <form id="pin-form" class="glass-card lfg-form hidden">
-        <div class="form-grid">
-          <input type="text" id="pin-title" placeholder="Spawn / Event Name (e.g. Vice Beach Exotic)" required>
-          <select id="pin-category">
-            <option value="Rare Exotics">Rare Exotics</option>
-            <option value="Aircraft &amp; Helipads">Aircraft &amp; Helipads</option>
-            <option value="Strangers &amp; Freaks">Strangers &amp; Freaks</option>
-            <option value="Weapon &amp; Cargo Caches">Weapon &amp; Cargo Caches</option>
-          </select>
-          <input type="text" id="pin-district" placeholder="District / Sector (e.g. Ocean Drive, Gator Keys)" required>
-          <input type="text" id="pin-time" placeholder="Active Window (e.g. 22:00 - 04:00)" value="24/7">
-        </div>
-        <button type="submit" class="cta-btn">Verify &amp; Log Coordinate</button>
-      </form>
-
-      <div class="search-sort-bar">
-        <input
-          type="search"
-          id="pin-search"
-          class="search-input"
-          placeholder="Search spawns by name, sector, or active window..."
-        >
-        <select id="pin-sort" class="sort-select">
-          <option value="newest">Sort: Newest First</option>
-          <option value="votes">Sort: Most Verified</option>
-        </select>
-      </div>
-
-      <div class="filter-bar" id="pin-filters">
-        <button class="pin-filter-btn active" data-pin-filter="ALL">All Intel</button>
-        <button class="pin-filter-btn" data-pin-filter="Rare Exotics">Rare Exotics</button>
-        <button class="pin-filter-btn" data-pin-filter="Aircraft &amp; Helipads">Aircraft</button>
-        <button class="pin-filter-btn" data-pin-filter="Strangers &amp; Freaks">Strangers &amp; Freaks</button>
-        <button class="pin-filter-btn" data-pin-filter="Weapon &amp; Cargo Caches">Caches</button>
-      </div>
-
-      <div id="pin-grid" class="lfg-grid"></div>
     </section>
 
     <section id="batty-bites" class="module-section">
@@ -194,47 +75,6 @@
           >Visit Batty Bites</a>
           <button type="button" id="share-site-btn" class="secondary-btn copy-btn">Share Hub Link</button>
         </div>
-      </div>
-    </section>
-
-    <section id="tip-jar" class="module-section">
-      <h2>Community Tip Jar &amp; Supporter Tiers</h2>
-      <div class="lfg-grid">
-        <article class="glass-card tier-card">
-          <span class="tag tag-cars">Street Level</span>
-          <h3>Block Runner</h3>
-          <p>Helps keep static hosting, map pins, and LFG listings running fast for the crew.</p>
-          <a
-            href="https://square.link/u/MhQ2auBH"
-            target="_blank"
-            rel="noopener"
-            class="cta-btn small-btn"
-          >Tip via Square</a>
-        </article>
-
-        <article class="glass-card tier-card">
-          <span class="tag tag-heist">Syndicate</span>
-          <h3>Vice Enforcer</h3>
-          <p>Supports custom assets, event coordination, and server upgrades across Leonida.</p>
-          <a
-            href="https://square.link/u/MhQ2auBH"
-            target="_blank"
-            rel="noopener"
-            class="cta-btn small-btn"
-          >Tip via Square</a>
-        </article>
-
-        <article class="glass-card tier-card">
-          <span class="tag tag-amber">Cartel Patron</span>
-          <h3>Sun Coast Kingpin</h3>
-          <p>Major backer helping fund future live features, custom tools, and community giveaways.</p>
-          <a
-            href="https://square.link/u/MhQ2auBH"
-            target="_blank"
-            rel="noopener"
-            class="cta-btn small-btn"
-          >Tip via Square</a>
-        </article>
       </div>
     </section>
   </main>
