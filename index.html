@@ -67,6 +67,19 @@
         <button type="submit" class="cta-btn">Publish Listing</button>
       </form>
 
+      <div class="search-sort-bar">
+        <input
+          type="search"
+          id="squad-search"
+          class="search-input"
+          placeholder="Search squads by title, mode, or platform..."
+        >
+        <select id="squad-sort" class="sort-select">
+          <option value="newest">Sort: Newest First</option>
+          <option value="az">Sort: A to Z</option>
+        </select>
+      </div>
+
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="ALL">All Squads</button>
         <button class="filter-btn" data-filter="PS5">PS5</button>
@@ -138,6 +151,19 @@
         </div>
         <button type="submit" class="cta-btn">Verify &amp; Log Coordinate</button>
       </form>
+
+      <div class="search-sort-bar">
+        <input
+          type="search"
+          id="pin-search"
+          class="search-input"
+          placeholder="Search spawns by name, sector, or active window..."
+        >
+        <select id="pin-sort" class="sort-select">
+          <option value="newest">Sort: Newest First</option>
+          <option value="votes">Sort: Most Verified</option>
+        </select>
+      </div>
 
       <div class="filter-bar" id="pin-filters">
         <button class="pin-filter-btn active" data-pin-filter="ALL">All Intel</button>
