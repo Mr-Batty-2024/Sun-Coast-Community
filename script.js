@@ -12,6 +12,7 @@ function padZero(num) {
 }
 
 function setUnannouncedClock() {
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
   daysEl.textContent = "--";
   hoursEl.textContent = "--";
   minutesEl.textContent = "--";
@@ -22,6 +23,8 @@ function setUnannouncedClock() {
 let timerInterval = null;
 
 function updateCountdown() {
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
   if (!OFFICIAL_RELEASE_DATE) {
     setUnannouncedClock();
     return;
@@ -48,7 +51,7 @@ function updateCountdown() {
 }
 
 updateCountdown();
-if (OFFICIAL_RELEASE_DATE) {
+if (OFFICIAL_RELEASE_DATE && daysEl) {
   timerInterval = setInterval(updateCountdown, 1000);
 }
 
@@ -76,6 +79,8 @@ function saveSquads() {
 }
 
 function renderSquads() {
+  if (!lfgGrid) return;
+
   let filtered = squads
     .map((squad, idx) => ({ ...squad, _idx: idx }))
     .filter((squad) => activeFilter === "ALL" || squad.platform === activeFilter || squad.mode === activeFilter)
@@ -120,18 +125,22 @@ function renderSquads() {
   });
 }
 
-toggleFormBtn.addEventListener("click", () => {
-  lfgForm.classList.toggle("hidden");
-  toggleFormBtn.textContent = lfgForm.classList.contains("hidden") ? "+ Post a Squad" : "Close Form";
-});
+if (toggleFormBtn && lfgForm) {
+  toggleFormBtn.addEventListener("click", () => {
+    lfgForm.classList.toggle("hidden");
+    toggleFormBtn.textContent = lfgForm.classList.contains("hidden") ? "+ Post a Squad" : "Close Form";
+  });
+}
 
-resetSquadsBtn.addEventListener("click", () => {
-  squads = DEFAULT_SQUADS.map((s) => ({ ...s }));
-  squadQuery = "";
-  if (squadSearchInput) squadSearchInput.value = "";
-  saveSquads();
-  renderSquads();
-});
+if (resetSquadsBtn) {
+  resetSquadsBtn.addEventListener("click", () => {
+    squads = DEFAULT_SQUADS.map((s) => ({ ...s }));
+    squadQuery = "";
+    if (squadSearchInput) squadSearchInput.value = "";
+    saveSquads();
+    renderSquads();
+  });
+}
 
 if (squadSearchInput) {
   squadSearchInput.addEventListener("input", () => {
@@ -147,30 +156,34 @@ if (squadSortSelect) {
   });
 }
 
-lfgForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  squads.unshift({
-    title: document.getElementById("squad-title").value.trim(),
-    mode: document.getElementById("squad-mode").value,
-    platform: document.getElementById("squad-platform").value,
-    mic: document.getElementById("squad-mic").value,
-    slots: document.getElementById("squad-slots").value.trim()
-  });
-  saveSquads();
-  lfgForm.reset();
-  lfgForm.classList.add("hidden");
-  toggleFormBtn.textContent = "+ Post a Squad";
-  renderSquads();
-});
-
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterBtns.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    activeFilter = btn.dataset.filter;
+if (lfgForm) {
+  lfgForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    squads.unshift({
+      title: document.getElementById("squad-title").value.trim(),
+      mode: document.getElementById("squad-mode").value,
+      platform: document.getElementById("squad-platform").value,
+      mic: document.getElementById("squad-mic").value,
+      slots: document.getElementById("squad-slots").value.trim()
+    });
+    saveSquads();
+    lfgForm.reset();
+    lfgForm.classList.add("hidden");
+    if (toggleFormBtn) toggleFormBtn.textContent = "+ Post a Squad";
     renderSquads();
   });
-});
+}
+
+if (filterBtns.length > 0) {
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      renderSquads();
+    });
+  });
+}
 
 renderSquads();
 
@@ -192,6 +205,8 @@ function saveRoster() {
 }
 
 function renderRoster() {
+  if (!rosterGrid) return;
+
   if (roster.length === 0) {
     rosterGrid.innerHTML = `<p style="color: var(--text-muted);">No members on the roster yet. Click "+ Join Roster" to add your handle!</p>`;
     return;
@@ -232,31 +247,37 @@ function renderRoster() {
   });
 }
 
-toggleRosterBtn.addEventListener("click", () => {
-  rosterForm.classList.toggle("hidden");
-  toggleRosterBtn.textContent = rosterForm.classList.contains("hidden") ? "+ Join Roster" : "Close Form";
-});
-
-resetRosterBtn.addEventListener("click", () => {
-  roster = DEFAULT_ROSTER.map((m) => ({ ...m }));
-  saveRoster();
-  renderRoster();
-});
-
-rosterForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  roster.unshift({
-    tag: document.getElementById("member-tag").value.trim(),
-    role: document.getElementById("member-role").value,
-    platform: document.getElementById("member-platform").value,
-    status: document.getElementById("member-status").value
+if (toggleRosterBtn && rosterForm) {
+  toggleRosterBtn.addEventListener("click", () => {
+    rosterForm.classList.toggle("hidden");
+    toggleRosterBtn.textContent = rosterForm.classList.contains("hidden") ? "+ Join Roster" : "Close Form";
   });
-  saveRoster();
-  rosterForm.reset();
-  rosterForm.classList.add("hidden");
-  toggleRosterBtn.textContent = "+ Join Roster";
-  renderRoster();
-});
+}
+
+if (resetRosterBtn) {
+  resetRosterBtn.addEventListener("click", () => {
+    roster = DEFAULT_ROSTER.map((m) => ({ ...m }));
+    saveRoster();
+    renderRoster();
+  });
+}
+
+if (rosterForm) {
+  rosterForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    roster.unshift({
+      tag: document.getElementById("member-tag").value.trim(),
+      role: document.getElementById("member-role").value,
+      platform: document.getElementById("member-platform").value,
+      status: document.getElementById("member-status").value
+    });
+    saveRoster();
+    rosterForm.reset();
+    rosterForm.classList.add("hidden");
+    if (toggleRosterBtn) toggleRosterBtn.textContent = "+ Join Roster";
+    renderRoster();
+  });
+}
 
 renderRoster();
 
@@ -284,6 +305,8 @@ function savePins() {
 }
 
 function renderPins() {
+  if (!pinGrid) return;
+
   let filtered = pins
     .map((pin, idx) => ({ ...pin, _idx: idx }))
     .filter((pin) => activePinFilter === "ALL" || pin.category === activePinFilter)
@@ -343,18 +366,22 @@ function renderPins() {
   });
 }
 
-togglePinBtn.addEventListener("click", () => {
-  pinForm.classList.toggle("hidden");
-  togglePinBtn.textContent = pinForm.classList.contains("hidden") ? "+ Drop Spawn Pin" : "Close Form";
-});
+if (togglePinBtn && pinForm) {
+  togglePinBtn.addEventListener("click", () => {
+    pinForm.classList.toggle("hidden");
+    togglePinBtn.textContent = pinForm.classList.contains("hidden") ? "+ Drop Spawn Pin" : "Close Form";
+  });
+}
 
-resetPinsBtn.addEventListener("click", () => {
-  pins = DEFAULT_PINS.map((p) => ({ ...p }));
-  pinQuery = "";
-  if (pinSearchInput) pinSearchInput.value = "";
-  savePins();
-  renderPins();
-});
+if (resetPinsBtn) {
+  resetPinsBtn.addEventListener("click", () => {
+    pins = DEFAULT_PINS.map((p) => ({ ...p }));
+    pinQuery = "";
+    if (pinSearchInput) pinSearchInput.value = "";
+    savePins();
+    renderPins();
+  });
+}
 
 if (pinSearchInput) {
   pinSearchInput.addEventListener("input", () => {
@@ -370,30 +397,34 @@ if (pinSortSelect) {
   });
 }
 
-pinForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  pins.unshift({
-    title: document.getElementById("pin-title").value.trim(),
-    category: document.getElementById("pin-category").value,
-    district: document.getElementById("pin-district").value.trim(),
-    time: document.getElementById("pin-time").value.trim() || "24/7",
-    votes: 1
-  });
-  savePins();
-  pinForm.reset();
-  pinForm.classList.add("hidden");
-  togglePinBtn.textContent = "+ Drop Spawn Pin";
-  renderPins();
-});
-
-pinFilterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    pinFilterBtns.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    activePinFilter = btn.dataset.pinFilter;
+if (pinForm) {
+  pinForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    pins.unshift({
+      title: document.getElementById("pin-title").value.trim(),
+      category: document.getElementById("pin-category").value,
+      district: document.getElementById("pin-district").value.trim(),
+      time: document.getElementById("pin-time").value.trim() || "24/7",
+      votes: 1
+    });
+    savePins();
+    pinForm.reset();
+    pinForm.classList.add("hidden");
+    if (togglePinBtn) togglePinBtn.textContent = "+ Drop Spawn Pin";
     renderPins();
   });
-});
+}
+
+if (pinFilterBtns.length > 0) {
+  pinFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pinFilterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activePinFilter = btn.dataset.pinFilter;
+      renderPins();
+    });
+  });
+}
 
 renderPins();
 
