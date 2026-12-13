@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leonida Spawn &amp; Event Intel | Sun Coast Community</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero compact-hero">
+    <nav class="navbar">
+      <a href="index.html" class="logo">SUN COAST <span>COMMUNITY</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Hub Home</a></li>
+        <li><a href="lfg.html">Squad &amp; Crew Hub</a></li>
+        <li><a href="intel.html" class="active-link">Leonida Intel</a></li>
+        <li><a href="support.html">Tip Jar &amp; Provisions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="spawn-map" class="module-section first-section">
+      <div class="section-header">
+        <h2>Leonida Spawn &amp; Event Intel</h2>
+        <div class="action-group">
+          <button id="reset-pins-btn" class="secondary-btn">Reset Defaults</button>
+          <button id="toggle-pin-btn" class="cta-btn small-btn">+ Drop Spawn Pin</button>
+        </div>
+      </div>
+
+      <form id="pin-form" class="glass-card lfg-form hidden">
+        <div class="form-grid">
+          <input type="text" id="pin-title" placeholder="Spawn / Event Name (e.g. Vice Beach Exotic)" required>
+          <select id="pin-category">
+            <option value="Rare Exotics">Rare Exotics</option>
+            <option value="Aircraft &amp; Helipads">Aircraft &amp; Helipads</option>
+            <option value="Strangers &amp; Freaks">Strangers &amp; Freaks</option>
+            <option value="Weapon &amp; Cargo Caches">Weapon &amp; Cargo Caches</option>
+          </select>
+          <input type="text" id="pin-district" placeholder="District / Sector (e.g. Ocean Drive, Gator Keys)" required>
+          <input type="text" id="pin-time" placeholder="Active Window (e.g. 22:00 - 04:00)" value="24/7">
+        </div>
+        <button type="submit" class="cta-btn">Verify &amp; Log Coordinate</button>
+      </form>
+
+      <div class="search-sort-bar">
+        <input
+          type="search"
+          id="pin-search"
+          class="search-input"
+          placeholder="Search spawns by name, sector, or active window..."
+        >
+        <select id="pin-sort" class="sort-select">
+          <option value="newest">Sort: Newest First</option>
+          <option value="votes">Sort: Most Verified</option>
+        </select>
+      </div>
+
+      <div class="filter-bar" id="pin-filters">
+        <button class="pin-filter-btn active" data-pin-filter="ALL">All Intel</button>
+        <button class="pin-filter-btn" data-pin-filter="Rare Exotics">Rare Exotics</button>
+        <button class="pin-filter-btn" data-pin-filter="Aircraft &amp; Helipads">Aircraft</button>
+        <button class="pin-filter-btn" data-pin-filter="Strangers &amp; Freaks">Strangers &amp; Freaks</button>
+        <button class="pin-filter-btn" data-pin-filter="Weapon &amp; Cargo Caches">Caches</button>
+      </div>
+
+      <div id="pin-grid" class="lfg-grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
