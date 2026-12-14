@@ -151,7 +151,7 @@ function renderSquads() {
       const parsed = parseSlots(squad.slots);
       const isFull = parsed ? parsed.current >= parsed.max : false;
       const alreadyJoined = hasJoinedSquad(squad);
-      const isLocked = isFull || alreadyJoined;
+      const isJoinDisabled = isFull || alreadyJoined;
 
       const statusLabel = isFull
         ? `Squad Full (${squad.slots})`
@@ -161,6 +161,9 @@ function renderSquads() {
       const statusClass = isFull ? "slot-status slot-full" : "slot-status";
       const buttonLabel = isFull ? "Full" : alreadyJoined ? "Joined" : "+ Join";
       const buttonClass = alreadyJoined && !isFull ? "join-btn joined-btn" : "join-btn";
+      const unjoinBtnHtml = alreadyJoined
+        ? `<button class="unjoin-btn" data-index="${squad._idx}">Unjoin</button>`
+        : "";
 
       return `
         <article class="glass-card">
@@ -170,9 +173,10 @@ function renderSquads() {
           <div class="card-footer">
             <span class="${statusClass}">${statusLabel}</span>
             <div class="btn-group">
-              <button class="${buttonClass}" data-index="${squad._idx}" ${isLocked ? "disabled" : ""}>
+              <button class="${buttonClass}" data-index="${squad._idx}" ${isJoinDisabled ? "disabled" : ""}>
                 ${buttonLabel}
               </button>
+              ${unjoinBtnHtml}
               <button class="delete-btn del-squad-btn" data-index="${squad._idx}">Delete</button>
             </div>
           </div>
@@ -195,6 +199,26 @@ function renderSquads() {
 
       targetSquad.slots = `${parsed.current + 1}/${parsed.max}`;
       joinedSquads.push(squadKey);
+      saveSquads();
+      saveJoinedSquads();
+      renderSquads();
+    });
+  });
+
+  document.querySelectorAll(".unjoin-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.index);
+      const targetSquad = squads[idx];
+      if (!targetSquad) return;
+
+      const squadKey = getSquadKey(targetSquad);
+      joinedSquads = joinedSquads.filter((k) => k !== squadKey);
+
+      const parsed = parseSlots(targetSquad.slots);
+      if (parsed && parsed.current > 0) {
+        targetSquad.slots = `${parsed.current - 1}/${parsed.max}`;
+      }
+
       saveSquads();
       saveJoinedSquads();
       renderSquads();
