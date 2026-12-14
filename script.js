@@ -80,6 +80,7 @@ const DEFAULT_SQUADS = [
 ];
 
 let squads = JSON.parse(localStorage.getItem("suncoast_squads")) || DEFAULT_SQUADS;
+let joinedSquads = JSON.parse(localStorage.getItem("suncoast_joined_squads")) || [];
 let activeFilter = "ALL";
 let squadQuery = "";
 let squadSort = "newest";
@@ -94,6 +95,18 @@ const filterBtns = document.querySelectorAll(".filter-btn");
 
 function saveSquads() {
   localStorage.setItem("suncoast_squads", JSON.stringify(squads));
+}
+
+function saveJoinedSquads() {
+  localStorage.setItem("suncoast_joined_squads", JSON.stringify(joinedSquads));
+}
+
+function getSquadKey(squad) {
+  return `${squad.title}__${squad.platform}__${squad.mode}`;
+}
+
+function hasJoinedSquad(squad) {
+  return joinedSquads.includes(getSquadKey(squad));
 }
 
 function parseSlots(slotsStr) {
@@ -137,10 +150,17 @@ function renderSquads() {
       const tagClass = squad.mode.includes("Heist") ? "tag-heist" : "tag-cars";
       const parsed = parseSlots(squad.slots);
       const isFull = parsed ? parsed.current >= parsed.max : false;
+      const alreadyJoined = hasJoinedSquad(squad);
+      const isLocked = isFull || alreadyJoined;
+
       const statusLabel = isFull
         ? `Squad Full (${squad.slots})`
+        : alreadyJoined
+        ? `Joined (${squad.slots})`
         : `Open Slot (${squad.slots})`;
       const statusClass = isFull ? "slot-status slot-full" : "slot-status";
+      const buttonLabel = isFull ? "Full" : alreadyJoined ? "Joined" : "+ Join";
+      const buttonClass = alreadyJoined && !isFull ? "join-btn joined-btn" : "join-btn";
 
       return `
         <article class="glass-card">
@@ -150,8 +170,8 @@ function renderSquads() {
           <div class="card-footer">
             <span class="${statusClass}">${statusLabel}</span>
             <div class="btn-group">
-              <button class="join-btn" data-index="${squad._idx}" ${isFull ? "disabled" : ""}>
-                ${isFull ? "Full" : "+ Join"}
+              <button class="${buttonClass}" data-index="${squad._idx}" ${isLocked ? "disabled" : ""}>
+                ${buttonLabel}
               </button>
               <button class="delete-btn del-squad-btn" data-index="${squad._idx}">Delete</button>
             </div>
@@ -164,17 +184,33 @@ function renderSquads() {
   document.querySelectorAll(".join-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const idx = Number(btn.dataset.index);
-      const parsed = parseSlots(squads[idx]?.slots);
+      const targetSquad = squads[idx];
+      if (!targetSquad) return;
+
+      const squadKey = getSquadKey(targetSquad);
+      if (joinedSquads.includes(squadKey)) return;
+
+      const parsed = parseSlots(targetSquad.slots);
       if (!parsed || parsed.current >= parsed.max) return;
-      squads[idx].slots = `${parsed.current + 1}/${parsed.max}`;
+
+      targetSquad.slots = `${parsed.current + 1}/${parsed.max}`;
+      joinedSquads.push(squadKey);
       saveSquads();
+      saveJoinedSquads();
       renderSquads();
     });
   });
 
   document.querySelectorAll(".del-squad-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      squads.splice(Number(btn.dataset.index), 1);
+      const idx = Number(btn.dataset.index);
+      const removedSquad = squads[idx];
+      if (removedSquad) {
+        const removedKey = getSquadKey(removedSquad);
+        joinedSquads = joinedSquads.filter((k) => k !== removedKey);
+        saveJoinedSquads();
+      }
+      squads.splice(idx, 1);
       saveSquads();
       renderSquads();
     });
@@ -191,9 +227,11 @@ if (toggleFormBtn && lfgForm) {
 if (resetSquadsBtn) {
   resetSquadsBtn.addEventListener("click", () => {
     squads = DEFAULT_SQUADS.map((s) => ({ ...s }));
+    joinedSquads = [];
     squadQuery = "";
     if (squadSearchInput) squadSearchInput.value = "";
     saveSquads();
+    saveJoinedSquads();
     renderSquads();
   });
 }
