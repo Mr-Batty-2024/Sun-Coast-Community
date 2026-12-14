@@ -96,6 +96,15 @@ function saveSquads() {
   localStorage.setItem("suncoast_squads", JSON.stringify(squads));
 }
 
+function parseSlots(slotsStr) {
+  const match = String(slotsStr || "").trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (!match) return null;
+  return {
+    current: Number(match[1]),
+    max: Number(match[2])
+  };
+}
+
 function renderSquads() {
   if (!lfgGrid) return;
 
@@ -126,19 +135,42 @@ function renderSquads() {
   lfgGrid.innerHTML = filtered
     .map((squad) => {
       const tagClass = squad.mode.includes("Heist") ? "tag-heist" : "tag-cars";
+      const parsed = parseSlots(squad.slots);
+      const isFull = parsed ? parsed.current >= parsed.max : false;
+      const statusLabel = isFull
+        ? `Squad Full (${squad.slots})`
+        : `Open Slot (${squad.slots})`;
+      const statusClass = isFull ? "slot-status slot-full" : "slot-status";
+
       return `
         <article class="glass-card">
           <span class="tag ${tagClass}">${squad.mode}</span>
           <h3>${squad.title}</h3>
           <p>Platform: ${squad.platform} | Mic: ${squad.mic}</p>
           <div class="card-footer">
-            <span class="slot-status">Open Slot (${squad.slots})</span>
-            <button class="delete-btn del-squad-btn" data-index="${squad._idx}">Delete</button>
+            <span class="${statusClass}">${statusLabel}</span>
+            <div class="btn-group">
+              <button class="join-btn" data-index="${squad._idx}" ${isFull ? "disabled" : ""}>
+                ${isFull ? "Full" : "+ Join"}
+              </button>
+              <button class="delete-btn del-squad-btn" data-index="${squad._idx}">Delete</button>
+            </div>
           </div>
         </article>
       `;
     })
     .join("");
+
+  document.querySelectorAll(".join-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.index);
+      const parsed = parseSlots(squads[idx]?.slots);
+      if (!parsed || parsed.current >= parsed.max) return;
+      squads[idx].slots = `${parsed.current + 1}/${parsed.max}`;
+      saveSquads();
+      renderSquads();
+    });
+  });
 
   document.querySelectorAll(".del-squad-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
