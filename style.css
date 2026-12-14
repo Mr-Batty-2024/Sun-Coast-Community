@@ -238,6 +238,20 @@ main {
   color: var(--neon-cyan);
 }
 
+.status-toggle-btn {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.status-toggle-btn:hover {
+  border-color: var(--neon-cyan);
+  background: rgba(6, 182, 212, 0.14);
+}
+
 .card-footer {
   display: flex;
   justify-content: space-between;
