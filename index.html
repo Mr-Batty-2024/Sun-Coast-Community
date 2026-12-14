@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sun Coast Community | GTA VI &amp; Leonida Hub</title>
+  <title>Sun Coast Community | GTA 6 &amp; Leonida Hub</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,62 +18,88 @@
       </ul>
     </nav>
 
-    <section id="countdown" class="countdown-card">
+    <div class="countdown-card">
       <span class="status-badge">Awaiting Official Launch Date</span>
-      <h1>Welcome to Leonida</h1>
-      <div id="timer" class="timer-grid">
+      <h1>LEONIDA LAUNCH CLOCK</h1>
+      <div class="timer-grid">
         <div class="time-box"><span id="days">--</span><small>Days</small></div>
         <div class="time-box"><span id="hours">--</span><small>Hours</small></div>
         <div class="time-box"><span id="minutes">--</span><small>Minutes</small></div>
         <div class="time-box"><span id="seconds">--</span><small>Seconds</small></div>
       </div>
-    </section>
+    </div>
   </header>
 
   <main>
+    <section id="announcements" class="module-section first-section">
+      <div class="section-header">
+        <h2>Leonida News &amp; Crew Announcements</h2>
+        <div class="action-group">
+          <button id="reset-announcements-btn" class="secondary-btn">Reset Defaults</button>
+          <button id="toggle-announcement-btn" class="cta-btn small-btn">+ Post Update</button>
+        </div>
+      </div>
+
+      <form id="announcement-form" class="glass-card lfg-form hidden">
+        <div class="form-grid">
+          <input type="text" id="announcement-title" placeholder="Headline (e.g. Friday Night Vice Car Meet)" required>
+          <select id="announcement-category">
+            <option value="Crew Dispatch">Crew Dispatch</option>
+            <option value="Event Alert">Event Alert</option>
+            <option value="Hub Update">Hub Update</option>
+          </select>
+          <input type="text" id="announcement-body" placeholder="Short crew note or meetup details..." required>
+        </div>
+        <button type="submit" class="cta-btn">Publish Announcement</button>
+      </form>
+
+      <div id="announcements-grid" class="lfg-grid"></div>
+    </section>
+
     <section class="module-section">
-      <h2>Community Hubs</h2>
+      <h2>Community Hubs &amp; Provisions</h2>
       <div class="lfg-grid">
         <article class="glass-card tier-card">
-          <span class="tag tag-cars">LFG &amp; Roster</span>
-          <h3>Squad Finder &amp; Crew Roster</h3>
-          <p>Post heist crews, car meets, and grind sessions, or add your gamertag to the active crew roster.</p>
-          <a href="lfg.html" class="cta-btn small-btn">Open Squad &amp; Crew Hub</a>
+          <div>
+            <span class="tag tag-heist">Multiplayer</span>
+            <h3>Squad-Finder &amp; Crew Roster</h3>
+            <p>Post heist, RP, grind, or car-meet squads, join or unjoin sessions, and cycle crew member status.</p>
+          </div>
+          <a href="lfg.html" class="cta-btn">Open Squad Hub</a>
         </article>
 
         <article class="glass-card tier-card">
-          <span class="tag tag-heist">Spawn &amp; Event Intel</span>
-          <h3>Leonida Spawn &amp; Event Board</h3>
-          <p>Log, filter, search, and verify rare vehicle spawns, aircraft drops, Strangers &amp; Freaks, and caches.</p>
-          <a href="intel.html" class="cta-btn small-btn">Open Leonida Intel</a>
+          <div>
+            <span class="tag tag-cars">Recon Map</span>
+            <h3>Leonida Spawn &amp; Event Intel</h3>
+            <p>Browse, search, filter, and verify exotic spawns, aircraft drops, caches, and active windows.</p>
+          </div>
+          <a href="intel.html" class="cta-btn">Open Intel Board</a>
         </article>
 
         <article class="glass-card tier-card">
-          <span class="tag tag-amber">Provisions &amp; Support</span>
-          <h3>Batty Bites &amp; Tip Jar</h3>
-          <p>Grab freeze-dried gaming snacks with code SUNCOAST or back the hub through Square supporter tiers.</p>
-          <a href="support.html" class="cta-btn small-btn">Open Provisions &amp; Tip Jar</a>
+          <div>
+            <span class="tag tag-amber">Support &amp; Treats</span>
+            <h3>Tip Jar &amp; Gaming Provisions</h3>
+            <p>Back server and hub development via the tip jar or grab freeze-dried treats for marathon sessions.</p>
+          </div>
+          <a href="support.html" class="cta-btn">View Tip Jar &amp; Perks</a>
         </article>
       </div>
     </section>
 
-    <section id="batty-bites" class="module-section">
+    <section id="perks" class="module-section">
       <div class="glass-card spotlight-card">
-        <h2>Gaming Session Provisions</h2>
+        <span class="tag tag-amber">Member Perk &amp; Hub Share</span>
+        <h2>Gaming Session Provisions by Batty Bites</h2>
         <p>
-          Fuel late-night Leonida runs with freeze-dried treats from
-          <strong>Batty Bites Candy Shop</strong>.
-          Use code <code>SUNCOAST</code> at checkout.
+          Fueling late-night Leonida runs? Grab freeze-dried treats and session snacks from
+          <strong>Batty Bites Candy Shop</strong> and use member code <code>SUNCOAST</code> for a crew perk.
         </p>
         <div class="promo-actions">
-          <button type="button" id="copy-promo-btn" class="secondary-btn copy-btn">Copy Code: SUNCOAST</button>
-          <a
-            href="https://www.battybitescandyshop.com"
-            target="_blank"
-            rel="noopener"
-            class="cta-btn"
-          >Visit Batty Bites</a>
-          <button type="button" id="share-site-btn" class="secondary-btn copy-btn">Share Hub Link</button>
+          <button id="copy-promo-btn" type="button" class="secondary-btn copy-btn">Copy Code: SUNCOAST</button>
+          <a href="https://www.battybitescandyshop.com/" target="_blank" rel="noopener noreferrer" class="cta-btn">Visit Batty Bites</a>
+          <button id="share-site-btn" type="button" class="secondary-btn copy-btn">Share Hub Link</button>
         </div>
       </div>
     </section>
