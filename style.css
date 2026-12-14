@@ -264,7 +264,7 @@ main {
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease, opacity 0.2s ease;
+  transition: background 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .join-btn:hover:not(:disabled),
@@ -272,9 +272,18 @@ main {
   background: rgba(6, 182, 212, 0.3);
 }
 
+.join-btn.joined-btn {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: var(--online-green);
+}
+
 .join-btn:disabled {
-  opacity: 0.55;
+  opacity: 0.65;
   cursor: not-allowed;
+}
+
+.join-btn:not(.joined-btn):disabled {
   border-color: rgba(148, 163, 184, 0.35);
   color: var(--text-muted);
   background: rgba(30, 41, 59, 0.5);
