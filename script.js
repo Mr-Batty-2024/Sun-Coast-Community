@@ -55,6 +55,106 @@ if (OFFICIAL_RELEASE_DATE && daysEl) {
   timerInterval = setInterval(updateCountdown, 1000);
 }
 
+const DEFAULT_ANNOUNCEMENTS = [
+  {
+    title: "Multi-Page Hub Online",
+    category: "Hub Update",
+    body: "Squad Finder, Crew Roster, and Leonida Intel now have dedicated subpages with localStorage persistence."
+  },
+  {
+    title: "Unannounced Launch Watch",
+    category: "Crew Dispatch",
+    body: "The Leonida Launch Clock stays on standby (--) until an official release date is locked in."
+  },
+  {
+    title: "Midnight Cruise & Recon Prep",
+    category: "Event Alert",
+    body: "Drop your handle on the Crew Roster and log verified spawn windows on the Intel board ahead of session nights."
+  }
+];
+
+let announcements = JSON.parse(localStorage.getItem("suncoast_announcements")) || DEFAULT_ANNOUNCEMENTS;
+
+const announcementsGrid = document.getElementById("announcements-grid");
+const announcementForm = document.getElementById("announcement-form");
+const toggleAnnouncementBtn = document.getElementById("toggle-announcement-btn");
+const resetAnnouncementsBtn = document.getElementById("reset-announcements-btn");
+
+function saveAnnouncements() {
+  localStorage.setItem("suncoast_announcements", JSON.stringify(announcements));
+}
+
+function renderAnnouncements() {
+  if (!announcementsGrid) return;
+
+  if (announcements.length === 0) {
+    announcementsGrid.innerHTML = `<p style="color: var(--text-muted);">No announcements posted right now. Click "+ Post Update" to add one!</p>`;
+    return;
+  }
+
+  announcementsGrid.innerHTML = announcements
+    .map((item, idx) => {
+      const tagClass = item.category.includes("Event")
+        ? "tag-heist"
+        : item.category.includes("Dispatch")
+        ? "tag-amber"
+        : "tag-cars";
+      return `
+        <article class="glass-card">
+          <span class="tag ${tagClass}">${item.category}</span>
+          <h3>${item.title}</h3>
+          <p>${item.body}</p>
+          <div class="card-footer">
+            <span class="slot-status">Crew Bulletin</span>
+            <button class="delete-btn del-announcement-btn" data-index="${idx}">Delete</button>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  document.querySelectorAll(".del-announcement-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      announcements.splice(Number(btn.dataset.index), 1);
+      saveAnnouncements();
+      renderAnnouncements();
+    });
+  });
+}
+
+if (toggleAnnouncementBtn && announcementForm) {
+  toggleAnnouncementBtn.addEventListener("click", () => {
+    announcementForm.classList.toggle("hidden");
+    toggleAnnouncementBtn.textContent = announcementForm.classList.contains("hidden") ? "+ Post Update" : "Close Form";
+  });
+}
+
+if (resetAnnouncementsBtn) {
+  resetAnnouncementsBtn.addEventListener("click", () => {
+    announcements = DEFAULT_ANNOUNCEMENTS.map((a) => ({ ...a }));
+    saveAnnouncements();
+    renderAnnouncements();
+  });
+}
+
+if (announcementForm) {
+  announcementForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    announcements.unshift({
+      title: document.getElementById("announcement-title").value.trim(),
+      category: document.getElementById("announcement-category").value,
+      body: document.getElementById("announcement-body").value.trim()
+    });
+    saveAnnouncements();
+    announcementForm.reset();
+    announcementForm.classList.add("hidden");
+    if (toggleAnnouncementBtn) toggleAnnouncementBtn.textContent = "+ Post Update";
+    renderAnnouncements();
+  });
+}
+
+renderAnnouncements();
+
 const DEFAULT_SQUADS = [
   {
     title: "Pacific & Vice Vault Crew",
