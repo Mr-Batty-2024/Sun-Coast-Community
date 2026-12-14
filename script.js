@@ -329,6 +329,8 @@ const DEFAULT_ROSTER = [
   }
 ];
 
+const ROSTER_STATUS_CYCLE = ["Online", "In Lobby", "Standby"];
+
 let roster = JSON.parse(localStorage.getItem("suncoast_roster")) || DEFAULT_ROSTER;
 
 const rosterGrid = document.getElementById("roster-grid");
@@ -366,13 +368,31 @@ function renderRoster() {
           <h3>${member.tag}</h3>
           <p>Platform: ${member.platform}</p>
           <div class="card-footer">
-            <span class="slot-status ${statusClass}">● ${member.status}</span>
+            <button
+              type="button"
+              class="slot-status status-toggle-btn ${statusClass}"
+              data-index="${idx}"
+              title="Click to cycle status"
+            >● ${member.status}</button>
             <button class="delete-btn del-roster-btn" data-index="${idx}">Remove</button>
           </div>
         </article>
       `;
     })
     .join("");
+
+  document.querySelectorAll(".status-toggle-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.index);
+      const member = roster[idx];
+      if (!member) return;
+      const currentIdx = ROSTER_STATUS_CYCLE.indexOf(member.status);
+      const nextStatus = ROSTER_STATUS_CYCLE[(currentIdx + 1) % ROSTER_STATUS_CYCLE.length];
+      member.status = nextStatus;
+      saveRoster();
+      renderRoster();
+    });
+  });
 
   document.querySelectorAll(".del-roster-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
