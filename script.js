@@ -149,11 +149,14 @@ function renderSquads() {
     .map((squad) => {
       const tagClass = squad.mode.includes("Heist") ? "tag-heist" : "tag-cars";
       const parsed = parseSlots(squad.slots);
-      const isFull = parsed ? parsed.current >= parsed.max : false;
-      const alreadyJoined = hasJoinedSquad(squad);
-      const isJoinDisabled = isFull || alreadyJoined;
+      const isJoinable = Boolean(parsed && parsed.max > 0);
+      const isFull = isJoinable ? parsed.current >= parsed.max : false;
+      const alreadyJoined = isJoinable && hasJoinedSquad(squad);
+      const isJoinDisabled = !isJoinable || isFull || alreadyJoined;
 
-      const statusLabel = isFull
+      const statusLabel = !isJoinable
+        ? `Slots: ${squad.slots}`
+        : isFull
         ? `Squad Full (${squad.slots})`
         : alreadyJoined
         ? `Joined (${squad.slots})`
@@ -195,7 +198,7 @@ function renderSquads() {
       if (joinedSquads.includes(squadKey)) return;
 
       const parsed = parseSlots(targetSquad.slots);
-      if (!parsed || parsed.current >= parsed.max) return;
+      if (!parsed || parsed.max <= 0 || parsed.current >= parsed.max) return;
 
       targetSquad.slots = `${parsed.current + 1}/${parsed.max}`;
       joinedSquads.push(squadKey);
