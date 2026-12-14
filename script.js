@@ -56,9 +56,27 @@ if (OFFICIAL_RELEASE_DATE && daysEl) {
 }
 
 const DEFAULT_SQUADS = [
-  { title: "Pacific & Vice Vault Crew", mode: "Heists & Masterminds", platform: "PS5", mic: "Required", slots: "2/4" },
-  { title: "Ocean Drive Midnight Cruise", mode: "Car Culture & Meets", platform: "PS5", mic: "Optional", slots: "6/16" },
-  { title: "Leonida Nightclub & Cargo Grind", mode: "Grinding & Business", platform: "Xbox Series X|S", mic: "Optional", slots: "3/4" }
+  {
+    title: "Pacific & Vice Vault Crew",
+    mode: "Heists & Masterminds",
+    platform: "PS5",
+    mic: "Required",
+    slots: "2/4"
+  },
+  {
+    title: "Ocean Drive Midnight Cruise",
+    mode: "Car Culture & Meets",
+    platform: "PS5",
+    mic: "Optional",
+    slots: "6/16"
+  },
+  {
+    title: "Leonida Nightclub & Cargo Grind",
+    mode: "Grinding & Business",
+    platform: "Xbox Series X|S",
+    mic: "Optional",
+    slots: "3/4"
+  }
 ];
 
 let squads = JSON.parse(localStorage.getItem("suncoast_squads")) || DEFAULT_SQUADS;
@@ -83,7 +101,13 @@ function renderSquads() {
 
   let filtered = squads
     .map((squad, idx) => ({ ...squad, _idx: idx }))
-    .filter((squad) => activeFilter === "ALL" || squad.platform === activeFilter || squad.mode === activeFilter)
+    .filter((squad) => {
+      return (
+        activeFilter === "ALL" ||
+        squad.platform === activeFilter ||
+        squad.mode === activeFilter
+      );
+    })
     .filter((squad) => {
       if (!squadQuery) return true;
       const haystack = `${squad.title} ${squad.mode} ${squad.platform} ${squad.mic}`.toLowerCase();
@@ -188,9 +212,24 @@ if (filterBtns.length > 0) {
 renderSquads();
 
 const DEFAULT_ROSTER = [
-  { tag: "Mr-Batty-2024", role: "Crew Founder", platform: "PS5", status: "Online" },
-  { tag: "ViceValkyrie", role: "Heist Leader", platform: "PS5", status: "In Lobby" },
-  { tag: "GatorDrift99", role: "Wheelman & Racer", platform: "Xbox Series X|S", status: "Standby" }
+  {
+    tag: "Mr-Batty-2024",
+    role: "Crew Founder",
+    platform: "PS5",
+    status: "Online"
+  },
+  {
+    tag: "ViceValkyrie",
+    role: "Heist Leader",
+    platform: "PS5",
+    status: "In Lobby"
+  },
+  {
+    tag: "GatorDrift99",
+    role: "Wheelman & Racer",
+    platform: "Xbox Series X|S",
+    status: "Standby"
+  }
 ];
 
 let roster = JSON.parse(localStorage.getItem("suncoast_roster")) || DEFAULT_ROSTER;
@@ -282,9 +321,27 @@ if (rosterForm) {
 renderRoster();
 
 const DEFAULT_PINS = [
-  { title: "Chrome Grotti Carbonizzare Spawn", category: "Rare Exotics", district: "Starfish Island Causeway", time: "23:00 - 03:00", votes: 18 },
-  { title: "Swamp Airboat & Hovercraft Drop", category: "Aircraft & Helipads", district: "Grassrivers North Pier", time: "24/7", votes: 12 },
-  { title: "Vice Port Midnight Arms Cache", category: "Weapon & Cargo Caches", district: "Viceport Docks Gate 4", time: "01:00 - 04:00", votes: 24 }
+  {
+    title: "Chrome Grotti Carbonizzare Spawn",
+    category: "Rare Exotics",
+    district: "Starfish Island Causeway",
+    time: "23:00 - 03:00",
+    votes: 18
+  },
+  {
+    title: "Swamp Airboat & Hovercraft Drop",
+    category: "Aircraft & Helipads",
+    district: "Grassrivers North Pier",
+    time: "24/7",
+    votes: 12
+  },
+  {
+    title: "Vice Port Midnight Arms Cache",
+    category: "Weapon & Cargo Caches",
+    district: "Viceport Docks Gate 4",
+    time: "01:00 - 04:00",
+    votes: 24
+  }
 ];
 
 let pins = JSON.parse(localStorage.getItem("suncoast_pins")) || DEFAULT_PINS;
