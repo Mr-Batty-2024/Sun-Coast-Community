@@ -1,559 +1,120 @@
-:root {
-  --neon-pink: #ec4899;
-  --neon-cyan: #06b6d4;
-  --sunset-amber: #f59e0b;
-  --sunset-gold: #fbbf24;
-  --online-green: #22c55e;
-  --bg-twilight: #0f172a;
-  --bg-obsidian: #020617;
-  --glass-surface: rgba(30, 41, 59, 0.7);
-  --glass-border: rgba(6, 182, 212, 0.35);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg-twilight) 45%, var(--bg-obsidian) 100%);
-  color: var(--text-main);
-  min-height: 100vh;
-  line-height: 1.6;
-}
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1.5rem;
-}
-
-.logo {
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--neon-cyan);
-  text-decoration: none;
-  text-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
-}
-
-.logo span {
-  color: var(--neon-pink);
-  text-shadow: 0 0 12px rgba(236, 72, 153, 0.6);
-}
-
-.nav-links {
-  display: flex;
-  gap: 1.5rem;
-  list-style: none;
-  flex-wrap: wrap;
-}
-
-.nav-links a {
-  color: var(--text-main);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: color 0.2s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active-link {
-  color: var(--neon-cyan);
-}
-
-.hero {
-  padding-bottom: 2rem;
-}
-
-.compact-hero {
-  padding-bottom: 0.5rem;
-}
-
-.countdown-card {
-  max-width: 850px;
-  margin: 1.5rem auto;
-  padding: 2.5rem 1.5rem;
-  text-align: center;
-  background: var(--glass-surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  box-shadow: 0 0 30px rgba(236, 72, 153, 0.15);
-}
-
-.status-badge {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--neon-cyan);
-  border: 1px solid var(--neon-cyan);
-  border-radius: 999px;
-  margin-bottom: 1rem;
-}
-
-.countdown-card h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  letter-spacing: 1px;
-  margin-bottom: 1.75rem;
-  background: linear-gradient(90deg, var(--neon-pink), var(--sunset-amber), var(--neon-cyan));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.timer-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.time-box {
-  background: rgba(2, 6, 23, 0.65);
-  border: 1px solid rgba(236, 72, 153, 0.35);
-  border-radius: 12px;
-  padding: 1rem 0.5rem;
-}
-
-.time-box span {
-  display: block;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 800;
-  color: var(--sunset-gold);
-  text-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
-}
-
-.time-box small {
-  color: var(--text-muted);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 1px;
-}
-
-main {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem 2.5rem;
-}
-
-.module-section {
-  margin-top: 3.25rem;
-}
-
-.first-section {
-  margin-top: 1rem;
-}
-
-.module-section h2 {
-  font-size: 1.6rem;
-  margin-bottom: 1.25rem;
-  color: var(--neon-cyan);
-  letter-spacing: 0.5px;
-}
-
-.lfg-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-}
-
-.glass-card {
-  background: var(--glass-surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: 14px;
-  padding: 1.5rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.glass-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--neon-pink);
-}
-
-.tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: 6px;
-  margin-bottom: 0.75rem;
-}
-
-.tag-heist {
-  background: rgba(236, 72, 153, 0.2);
-  color: #f472b6;
-  border: 1px solid rgba(236, 72, 153, 0.4);
-}
-
-.tag-cars {
-  background: rgba(6, 182, 212, 0.2);
-  color: #22d3ee;
-  border: 1px solid rgba(6, 182, 212, 0.4);
-}
-
-.tag-amber {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.4);
-}
-
-.glass-card h3 {
-  margin-bottom: 0.4rem;
-  font-size: 1.2rem;
-}
-
-.glass-card p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  margin-bottom: 1rem;
-}
-
-.slot-status {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--sunset-gold);
-}
-
-.slot-full {
-  color: #f472b6;
-}
-
-.status-online {
-  color: var(--online-green);
-}
-
-.status-lobby {
-  color: var(--neon-cyan);
-}
-
-.status-toggle-btn {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  border-radius: 999px;
-  padding: 0.25rem 0.65rem;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.status-toggle-btn:hover {
-  border-color: var(--neon-cyan);
-  background: rgba(6, 182, 212, 0.14);
-}
-
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.btn-group {
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.join-btn,
-.unjoin-btn,
-.upvote-btn,
-.delete-btn {
-  background: rgba(6, 182, 212, 0.15);
-  border: 1px solid rgba(6, 182, 212, 0.4);
-  color: var(--neon-cyan);
-  padding: 0.3rem 0.65rem;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.join-btn:hover:not(:disabled),
-.upvote-btn:hover {
-  background: rgba(6, 182, 212, 0.3);
-}
-
-.join-btn.joined-btn {
-  background: rgba(34, 197, 94, 0.16);
-  border-color: rgba(34, 197, 94, 0.45);
-  color: var(--online-green);
-}
-
-.join-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-.join-btn:not(.joined-btn):disabled {
-  border-color: rgba(148, 163, 184, 0.35);
-  color: var(--text-muted);
-  background: rgba(30, 41, 59, 0.5);
-}
-
-.unjoin-btn {
-  background: rgba(245, 158, 11, 0.15);
-  border-color: rgba(245, 158, 11, 0.45);
-  color: var(--sunset-gold);
-}
-
-.unjoin-btn:hover {
-  background: rgba(245, 158, 11, 0.3);
-}
-
-.delete-btn {
-  background: rgba(236, 72, 153, 0.14);
-  border-color: rgba(236, 72, 153, 0.4);
-  color: #f472b6;
-}
-
-.delete-btn:hover {
-  background: rgba(236, 72, 153, 0.3);
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.section-header h2 {
-  margin-bottom: 0;
-}
-
-.action-group {
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.secondary-btn {
-  background: rgba(30, 41, 59, 0.85);
-  color: var(--text-muted);
-  border: 1px solid var(--glass-border);
-  padding: 0.55rem 0.95rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.secondary-btn:hover {
-  color: var(--text-main);
-  border-color: var(--neon-cyan);
-}
-
-.copy-btn {
-  color: var(--neon-cyan);
-  padding: 0.72rem 1.15rem;
-  font-size: 0.9rem;
-}
-
-.copy-btn.copied {
-  color: var(--online-green);
-  border-color: var(--online-green);
-  background: rgba(34, 197, 94, 0.15);
-}
-
-.promo-actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.85rem;
-  flex-wrap: wrap;
-  margin-top: 0.75rem;
-}
-
-.promo-actions .cta-btn {
-  margin-top: 0;
-}
-
-.small-btn {
-  margin-top: 0;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.9rem;
-  border: none;
-  cursor: pointer;
-}
-
-.hidden {
-  display: none;
-}
-
-.lfg-form {
-  margin-bottom: 1.5rem;
-  border-color: var(--neon-pink);
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.85rem;
-  margin-bottom: 1rem;
-}
-
-.lfg-form input,
-.lfg-form select,
-.search-input,
-.sort-select {
-  background: rgba(2, 6, 23, 0.85);
-  border: 1px solid var(--glass-border);
-  color: var(--text-main);
-  padding: 0.65rem 0.85rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-}
-
-.lfg-form input:focus,
-.lfg-form select:focus,
-.search-input:focus,
-.sort-select:focus {
-  outline: none;
-  border-color: var(--neon-cyan);
-}
-
-.search-sort-bar {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
-
-.search-input {
-  flex: 1 1 260px;
-}
-
-.sort-select {
-  flex: 0 1 200px;
-  cursor: pointer;
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-}
-
-.filter-btn,
-.pin-filter-btn {
-  background: rgba(30, 41, 59, 0.75);
-  color: var(--text-muted);
-  border: 1px solid var(--glass-border);
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.filter-btn:hover,
-.filter-btn.active,
-.pin-filter-btn:hover,
-.pin-filter-btn.active {
-  background: rgba(6, 182, 212, 0.2);
-  color: var(--neon-cyan);
-  border-color: var(--neon-cyan);
-}
-
-.spotlight-card {
-  border-color: rgba(245, 158, 11, 0.45);
-  text-align: center;
-}
-
-.spotlight-card h2 {
-  color: var(--sunset-gold);
-}
-
-.spotlight-card code {
-  background: rgba(2, 6, 23, 0.8);
-  color: var(--neon-pink);
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-  font-weight: 700;
-}
-
-.tier-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.cta-btn {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(90deg, var(--neon-pink), var(--sunset-amber));
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-
-.cta-btn:hover {
-  opacity: 0.9;
-}
-
-.site-footer {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1.5rem 1.5rem 3rem;
-  border-top: 1px solid rgba(6, 182, 212, 0.2);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-.footer-links {
-  display: flex;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.footer-links a {
-  color: var(--neon-cyan);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.footer-links a:hover {
-  color: var(--neon-pink);
-}
-
-@media (max-width: 600px) {
-  .navbar {
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .timer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sun Coast Community | GTA 6 &amp; Leonida Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <a href="index.html" class="logo">SUN COAST <span>COMMUNITY</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active-link">Hub Home</a></li>
+        <li><a href="lfg.html">Squad &amp; Crew Hub</a></li>
+        <li><a href="intel.html">Leonida Intel</a></li>
+        <li><a href="support.html">Tip Jar &amp; Provisions</a></li>
+      </ul>
+    </nav>
+
+    <div class="countdown-card">
+      <span class="status-badge">Awaiting Official Launch Date</span>
+      <h1>LEONIDA LAUNCH CLOCK</h1>
+      <div class="timer-grid">
+        <div class="time-box"><span id="days">--</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">--</span><small>Hours</small></div>
+        <div class="time-box"><span id="minutes">--</span><small>Minutes</small></div>
+        <div class="time-box"><span id="seconds">--</span><small>Seconds</small></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="announcements" class="module-section first-section">
+      <div class="section-header">
+        <h2>Leonida News &amp; Crew Announcements</h2>
+        <div class="action-group">
+          <button id="reset-announcements-btn" class="secondary-btn">Reset Defaults</button>
+          <button id="toggle-announcement-btn" class="cta-btn small-btn">+ Post Update</button>
+        </div>
+      </div>
+
+      <form id="announcement-form" class="glass-card lfg-form hidden">
+        <div class="form-grid">
+          <input type="text" id="announcement-title" placeholder="Headline (e.g. Friday Night Vice Car Meet)" required>
+          <select id="announcement-category">
+            <option value="Crew Dispatch">Crew Dispatch</option>
+            <option value="Event Alert">Event Alert</option>
+            <option value="Hub Update">Hub Update</option>
+          </select>
+          <input type="text" id="announcement-body" placeholder="Short crew note or meetup details..." required>
+        </div>
+        <button type="submit" class="cta-btn">Publish Announcement</button>
+      </form>
+
+      <div id="announcements-grid" class="lfg-grid"></div>
+    </section>
+
+    <section class="module-section">
+      <h2>Community Hubs &amp; Provisions</h2>
+      <div class="lfg-grid">
+        <article class="glass-card tier-card">
+          <div>
+            <span class="tag tag-heist">Multiplayer</span>
+            <h3>Squad-Finder &amp; Crew Roster</h3>
+            <p>Post heist, RP, grind, or car-meet squads, join or unjoin sessions, and cycle crew member status.</p>
+          </div>
+          <a href="lfg.html" class="cta-btn">Open Squad Hub</a>
+        </article>
+
+        <article class="glass-card tier-card">
+          <div>
+            <span class="tag tag-cars">Recon Map</span>
+            <h3>Leonida Spawn &amp; Event Intel</h3>
+            <p>Browse, search, filter, and verify exotic spawns, aircraft drops, caches, and active windows.</p>
+          </div>
+          <a href="intel.html" class="cta-btn">Open Intel Board</a>
+        </article>
+
+        <article class="glass-card tier-card">
+          <div>
+            <span class="tag tag-amber">Support &amp; Treats</span>
+            <h3>Tip Jar &amp; Gaming Provisions</h3>
+            <p>Back server and hub development via the tip jar or grab freeze-dried treats for marathon sessions.</p>
+          </div>
+          <a href="support.html" class="cta-btn">View Tip Jar &amp; Perks</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="perks" class="module-section">
+      <div class="glass-card spotlight-card">
+        <span class="tag tag-amber">Member Perk &amp; Hub Share</span>
+        <h2>Gaming Session Provisions by Batty Bites</h2>
+        <p>
+          Fueling late-night Leonida runs? Grab freeze-dried treats and session snacks from
+          <strong>Batty Bites Candy Shop</strong> and use member code <code>SUNCOAST</code> for a crew perk.
+        </p>
+        <div class="promo-actions">
+          <button id="copy-promo-btn" type="button" class="secondary-btn copy-btn">Copy Code: SUNCOAST</button>
+          <a href="https://www.battybitescandyshop.com" target="_blank" rel="noopener noreferrer" class="cta-btn">Visit Batty Bites</a>
+          <button id="share-site-btn" type="button" class="secondary-btn copy-btn">Share Hub Link</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Sun Coast Community &bull; Leonida Fan Hub</span>
+    <div class="footer-links">
+      <a href="lfg.html">Squads &amp; Roster</a>
+      <a href="intel.html">Spawn Intel</a>
+      <a href="support.html">Tip Jar</a>
+      <a href="https://www.battybitescandyshop.com" target="_blank" rel="noopener noreferrer">Batty Bites</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
